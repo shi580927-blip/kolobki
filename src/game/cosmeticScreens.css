@@ -96,3 +96,4 @@
 #game-menu[data-screen=profile] .fitting-cast>div:nth-child(3){left:801px;top:237px;width:102px;height:132px}
 #game-menu[data-screen=profile] .fitting-cast>div:nth-child(4){left:910px;top:251px;width:98px;height:128px}
 #game-menu[data-screen=profile] .fitting-scroll[hidden]{display:none}
+#game-menu[data-screen=profile] .fitting-rail,#game-menu[data-screen=profile] .fitting-rail .wardrobe-card{touch-action:pan-x}
