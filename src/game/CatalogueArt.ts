@@ -22,3 +22,6 @@ const recipes:Record<string,{base:string;accent:string;pattern:Pattern;pose:stri
 };
 export function catalogueRecipe(id:string){return recipes[id]??(id.startsWith('surface-')?{...recipes.none,base:'#24cbbd',accent:'#148e9a',pattern:'tiger' as Pattern}:id==='blush'||id==='freckles'||id==='liner'?{...recipes.none,base:'#ac70e3',accent:'#7143a7'}:recipes.none);}
 export function catalogueImage(id:string,mode:CatalogueMode='product'){return import.meta.env.BASE_URL+'assets/catalogue/'+(CATALOGUE_IDS.includes(id)?id:'none')+'-'+mode+'.webp';}
+
+/** Shop equipment art isolates the product; fitting art keeps its mannequin. */
+export function isolatedCatalogueProduct(id:string,mode:CatalogueMode){const item=GOODS.find(g=>g.id===id);return mode==='product'&&!!item&&['head','eyes','audio'].includes(item.slot);}

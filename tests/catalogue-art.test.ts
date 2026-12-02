@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {CATALOGUE_IDS,catalogueRecipe} from '../src/game/CatalogueArt';
+import {CATALOGUE_IDS,catalogueRecipe,isolatedCatalogueProduct} from '../src/game/CatalogueArt';
 import {GOODS} from '../src/game/Wardrobe';
 import {defaultDesign,validateDesign} from '../src/skin/SkinDesign';
 test('catalogue covers every real item with varied valid native appearances',()=>{
@@ -9,4 +9,8 @@ test('catalogue covers every real item with varied valid native appearances',()=
  const colours=new Set<string>(),expressions=new Set<string>();
  for(const id of CATALOGUE_IDS){const r=catalogueRecipe(id);colours.add(r.base);expressions.add(r.pose);const design={...defaultDesign,base:r.base,accent:r.accent,pattern:r.pattern};assert.deepEqual(validateDesign(design),design);}
  assert.ok(colours.size>=9);assert.ok(expressions.size>=4);
+});
+
+test('all equipment slots show the product alone in shop and a mannequin only in fitting',()=>{
+ for(const item of GOODS){assert.equal(isolatedCatalogueProduct(item.id,'look'),false);assert.equal(isolatedCatalogueProduct(item.id,'product'),['headwear','glasses','masks','accessories'].includes(item.category));}
 });
