@@ -45,7 +45,7 @@ export class RuntimeVisual extends T.Group {
  private setMakeup(outfit:Outfit){
   for(const layer of this.makeup){this.face.remove(layer);layer.dispose();}this.makeup=[];
   if(this.face.experimentalFace)this.face.experimentalFace.eyeMakeup.liner=outfit.liner==='liner';
-  for(const [id,color] of [['blush','#ff8cad'],['freckles','#965840']] as const)if(outfit[id]===id){const layer=new BodyDecoration();layer.setTattoo({id,color,u:.25,v:.55,scale:id==='blush'?.27:.32,excludeFace:false});layer.children[0].renderOrder=id==='blush'?1:2;this.face.add(layer);this.makeup.push(layer);}
+  for(const [id,color] of [['blush','#ff8cad'],['freckles','#965840']] as const)if(outfit[id]===id){const layer=new BodyDecoration();layer.setTattoo({id,color,u:.25,v:.55,scale:id==='blush'?.27:.32,excludeFace:false});layer.children[0].renderOrder=id==='blush'?1:2;clipFaceToWater(layer);this.face.add(layer);this.makeup.push(layer);}
  }
  setSkull(enabled:boolean){
   this.face.setSkull(enabled);
