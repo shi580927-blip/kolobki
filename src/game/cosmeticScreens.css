@@ -72,3 +72,27 @@
 /* Reserve space for the insufficient-coins hint, including two-line item names. */
 #game-menu[data-screen=shop] .shop-detail:has(.shop-hint)>img{height:145px}
 #game-menu[data-screen=shop] .shop-detail .shop-hint{margin:7px 0 0;line-height:1.1}
+/* Catalogue art is fitted once during the build; avoid enlarging into neighbouring cards. */
+#game-menu[data-screen=profile] .fitting-cast>div:nth-child(3){left:849px;top:237px;width:92px;height:118px}
+#game-menu[data-screen=profile] .fitting-cast>div:nth-child(4){left:946px;top:251px;width:63px;height:100px}
+#game-menu[data-screen=profile] .fitting-cast img{transform:none;width:100%;height:100%}
+#game-menu[data-screen=profile] #fitting-turn-1{left:786px}
+#game-menu[data-screen=profile] .fitting-rail{left:24px;right:24px;padding-left:34px;padding-right:34px;scrollbar-width:none;overflow-y:hidden;scroll-behavior:smooth;overscroll-behavior:contain}
+#game-menu[data-screen=profile] .fitting-rail::-webkit-scrollbar{display:none}
+#game-menu[data-screen=profile] .fitting-scroll{position:absolute;top:491px;width:37px;height:64px;min-height:0;margin:0;padding:0;border:3px solid #fff4ad;border-radius:22px;background:linear-gradient(#fffaa2,#ffcc25 40%,#ffb20e);box-shadow:inset 0 3px #fff9,0 4px #ad643a;color:#6b247f;font-size:30px;text-shadow:0 2px #fff9;z-index:11}
+#game-menu[data-screen=profile] #fitting-scroll-\-1{left:22px}#game-menu[data-screen=profile] #fitting-scroll-1{right:22px}
+#game-menu[data-screen=profile] .fitting-rail .wardrobe-card img{transform:none;height:88px;width:123px}
+#game-menu[data-screen=shop] .shop-card img{transform:none;width:150px;height:89px}
+#game-menu[data-screen=shop] .shop-detail>img{transform:none;width:221px;height:183px}
+#game-menu[data-screen=profile] .outfit-summary img{transform:none}
+
+/* Keep both side pairs separate from each other, the hero and the summary panel. */
+#hud:has(#game-menu[data-screen=profile]:not([hidden])) #portrait{left:375px}
+#game-menu[data-screen=profile] .wardrobe-stage{left:359px}
+#game-menu[data-screen=profile] #fitting-turn-\-1{left:315px}
+#game-menu[data-screen=profile] #fitting-turn-1{left:737px}
+#game-menu[data-screen=profile] .fitting-cast>div:nth-child(1){left:40px;top:236px;width:125px;height:148px}
+#game-menu[data-screen=profile] .fitting-cast>div:nth-child(2){left:179px;top:217px;width:126px;height:148px}
+#game-menu[data-screen=profile] .fitting-cast>div:nth-child(3){left:801px;top:237px;width:102px;height:132px}
+#game-menu[data-screen=profile] .fitting-cast>div:nth-child(4){left:910px;top:251px;width:98px;height:128px}
+#game-menu[data-screen=profile] .fitting-scroll[hidden]{display:none}

@@ -253,28 +253,6 @@ async function start() {
   if(npcs&&train)match=new MatchSession(world,scene,player,npcs,train,trainOptions,resetGame,bus);
   if(standardMode){document.querySelector<HTMLElement>('#help')!.hidden=true;match?.hideChoice();if(hadDuoLink)tell('Сетевой тест отложен. Сейчас доступна одиночная долина.');menu=new GameMenu(()=>match?.showChoice(),()=>{match?.exit();match?.hideChoice();},()=>{powerPanel?.takeRequest();},wardrobe,wear,experimentalFace?{current:()=>currentBrow,select:(style:string)=>{if(!browStyles.some(x=>x===style))return;applyBrows(style as BrowStyle);storage.setItem('sharobesy.browStyle',style);}}:undefined);}
   let fittingAngle=0;addEventListener('sharobesy-fitting-turn',e=>{fittingAngle+=(e as CustomEvent<number>).detail*Math.PI/6;});
-  const cataloguePreviews=new Map<string,string>();
-  if(menu)menu.preview=(id:string)=>{
-    const cacheable=GOODS.some(g=>g.id===id&&g.slot==='head'),key=currentBrow+':'+id,cached=cacheable?cataloguePreviews.get(key):undefined;if(cached)return cached;
-    const outfit=readOutfit(null),rotation=portraitVisual.quaternion.clone(),faceRotation=portraitVisual.face.quaternion.clone();
-    const cameraPosition=portraitCamera.position.clone(),cameraRotation=portraitCamera.quaternion.clone();
-    const size=portraitRenderer.getSize(new T.Vector2());
-    try{
-      const item=GOODS.find(g=>g.id===id);
-      if(item){if(item.slot==='head')outfit.head=item.id;else outfit.mark=item.id;}
-      portraitVisual.setOutfit(outfit);portraitVisual.setSkull(id==='skull');
-      // Catalogue views face forward, regardless of fitting-room rotation.
-      portraitVisual.rotation.set(0,0,0);portraitVisual.face.rotation.set(0,0,0);
-      portraitVisual.updateDecorations();portraitRenderer.setSize(384,384,false);
-      portraitCamera.position.set(0,.22,5.1);portraitCamera.lookAt(0,.18,0);
-      portraitRenderer.render(portraitScene,portraitCamera);
-      const image=portraitCanvas.toDataURL('image/png');if(cacheable)cataloguePreviews.set(key,image);return image;
-    }finally{
-      portraitVisual.setOutfit(wardrobe.outfit);portraitVisual.setSkull(wardrobe.skull);portraitCamera.position.copy(cameraPosition);portraitCamera.quaternion.copy(cameraRotation);portraitVisual.quaternion.copy(rotation);portraitVisual.face.quaternion.copy(faceRotation);
-      portraitVisual.updateDecorations();portraitRenderer.setSize(size.x,size.y,false);
-      portraitRenderer.render(portraitScene,portraitCamera);
-    }
-  };
   if(appearanceTest){const button=document.createElement('button');button.textContent='Проба комбо';button.onclick=()=>bus.emit('combo',{count:3});document.querySelector('#tools')!.appendChild(button);}
   if(npcs)contactPositions.push(...npcs.actors.map(a=>a.visual.position));
   const resize = () => {
@@ -417,9 +395,10 @@ async function start() {
     sun.target.position.copy(visual.position);
     if(berryDetail){const ground=heightAt(0,5);camera.position.set(-2.8,ground+1.7,2.7);camera.lookAt(0,ground+.5,5);}
     sky?.update(elapsed,camera);
-    renderer.render(scene, camera);
+    const menuScreen=document.querySelector<HTMLElement>('#game-menu:not([hidden])')?.dataset.screen;
+    if(menuScreen!=='profile'&&menuScreen!=='shop')renderer.render(scene, camera);
     const fitting=!!document.querySelector('#game-menu[data-screen=profile]:not([hidden])');portraitVisual.rotation.y=fitting?fittingAngle:0;const previewSize=fitting?600:150;if(portraitCanvas.width!==previewSize)portraitRenderer.setSize(previewSize,previewSize,false);
-    portraitRenderer.render(portraitScene, portraitCamera);
+    if(!menuScreen||fitting)portraitRenderer.render(portraitScene, portraitCamera);
     if(firstFrame&&!renderer.getContext().isContextLost()){
       firstFrame=false;notice.hidden=true;bootReady();
       // The playable scene starts even if an optional sky chunk cannot be loaded.
@@ -456,6 +435,7 @@ async function start() {
       berryDetail,
       shadowSettings:{mapSize:sun.shadow.mapSize.x,normalBias:sun.shadow.normalBias,contactCount:contactPositions.length},berryArt:"raspberry-plants-v1",
       valleyStudy:!!casting,studyActors:casting?.actors.map(a=>({seed:a.design.seed,surface:a.design.surface,pattern:a.design.pattern,position:a.position.toArray(),facePose:a.face.expression()})),drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
+      catalogueArt:'static-webp-v1',worldRenderFrames:renderer.info.render.frame,portraitRenderFrames:portraitRenderer.info.render.frame,
       design,appearanceTest,faceScale:.9,comboPhase:visual.face.rig.combo.phase,immobilized:visual.face.immobilized,
       heading: player.heading,
       velocity: { ...player.body.linvel() },
@@ -475,7 +455,9 @@ async function start() {
     }),
   });
 }
-const launch = new URLSearchParams(location.search).has("character-editor")
+const launch = new URLSearchParams(location.search).has("catalogue-render")
+  ? import("./catalogueRender").then(m=>m.startCatalogueRender())
+  : new URLSearchParams(location.search).has("character-editor")
   ? import("./CharacterStudio").then(m=>m.startCharacterStudio())
   : (new URLSearchParams(location.search).has("skin-study") || new URLSearchParams(location.search).has("cosmetics-study"))
   ? import("./skinStudy").then((m) => m.startSkinStudy())
