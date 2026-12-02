@@ -171,7 +171,7 @@ async function start() {
   const savedBrow=storage.getItem('sharobesy.browStyle');
   if(browStyles.some(style=>style===savedBrow))applyBrows(savedBrow as BrowStyle);
   else {applyBrows(currentBrow);storage.setItem('sharobesy.browStyle',currentBrow);}
-  function wear(){const outfit=appearanceTest?authorOutfit:wardrobe.outfit;for(const model of [visual,portraitVisual]){model.setOutfit(outfit);model.setSkull(appearanceTest?skullLink:wardrobe.skull);}}
+  function wear(){const outfit=appearanceTest?authorOutfit:wardrobe.displayOutfit;for(const model of [visual,portraitVisual]){model.setOutfit(outfit);model.setSkull(appearanceTest?skullLink:wardrobe.displaySkull);}}
   wear();
   portraitScene.add(portraitVisual);
   const portraitCamera = new T.PerspectiveCamera(38, 1, 0.1, 10);

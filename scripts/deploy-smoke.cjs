@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const path=require('node:path');
 const fs=require('node:fs/promises');
 (async()=>{
- const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const browser=await chromium.launch({...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{}),args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  try{
   const page=await browser.newPage({viewport:{width:1280,height:720}}),errors=[];
   page.setDefaultTimeout(90000);page.on('pageerror',e=>errors.push(e.message));
@@ -19,51 +19,41 @@ const fs=require('node:fs/promises');
   const background=await page.locator('#game-menu').evaluate(async el=>{const url=getComputedStyle(el).backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];if(!url)return '';const im=new Image();im.src=url;await im.decode();return im.naturalWidth>1000?url:'';});
   assert.match(background,/fitting-clearing/);
   await fs.mkdir('dist/deploy-review',{recursive:true});
-  assert.equal(await page.locator('.fitting-cast>div').count(),4,'reference fitting has four smaller mannequins around the live hero');
-  const castBounds=await page.locator('.fitting-cast img').evaluateAll(imgs=>imgs.map(im=>{const b=im.getBoundingClientRect();return {left:b.left,right:b.right};}));
-  for(let i=1;i<castBounds.length;i++)assert.ok(castBounds[i-1].right<castBounds[i].left,'catalogue mannequins must not overlap');
-  assert.ok(await page.locator('.fitting-cast img').evaluateAll(imgs=>imgs.every(im=>im.src.endsWith('-look.webp'))));
-  await readyArt();
-  await page.screenshot({path:'dist/deploy-review/fitting.png'});
-  await page.getByRole('button',{name:'Повернуть вправо',exact:true}).click({clickCount:3});
-  await page.getByRole('button',{name:'ϟ Рисунки',exact:true}).click();
-  assert.equal(await page.locator('.wardrobe-card').count(),4);
-  await page.locator('#fitting-shop').click();
-  assert.equal(await page.locator('.shop-card').count(),14);
-  assert.equal(await page.locator('.shop-detail>img').evaluate(async im=>{await im.decode();return im.naturalWidth;}),512);
-  assert.ok(await page.locator('.shop-card img').evaluateAll(imgs=>imgs.every(im=>im.src.includes('/assets/catalogue/')&&im.src.endsWith('-product.webp'))),'shop shows prebuilt isolated product art');
-  const pausedFrames=await page.evaluate(()=>({world:window.__SHAROBESY__.worldRenderFrames,portrait:window.__SHAROBESY__.portraitRenderFrames}));
-  await page.waitForTimeout(300);
-  assert.deepEqual(await page.evaluate(()=>({world:window.__SHAROBESY__.worldRenderFrames,portrait:window.__SHAROBESY__.portraitRenderFrames})),pausedFrames,'static shop must not continuously render either 3D scene');
-  const bannerClear=await page.locator('.shop-showcase').evaluate(el=>{
-    const text=el.querySelector('h3').getBoundingClientRect();
-    return [...el.querySelectorAll('img')].every(im=>im.getBoundingClientRect().left>=text.right);
-  });
-  assert.equal(bannerClear,true,'banner artwork must not cover its heading');
-  const columns=await page.locator('#game-menu').evaluate(el=>{const r=s=>{const b=el.querySelector(s).getBoundingClientRect();return {left:b.left,right:b.right,width:b.width};};return [r('.shop-collection'),r('.shop-grid'),r('.shop-detail')];});
-  assert.ok(columns[0].right<columns[1].left&&columns[1].right<columns[2].left,'reference shop has three separate, non-overlapping columns');
-  assert.ok(columns[0].width>175&&columns[1].width>700&&columns[2].width>245);
-
-  assert.equal(await page.locator('.shop-tabs button').count(),6);
-  for(const [name,count]of [['Головные уборы',5],['Очки',2],['Маски',1],['Украшения',3],['Рисунки',3],['Все',14]]){
-   await page.getByRole('button',{name,exact:true}).click();assert.equal(await page.locator('.shop-card').count(),count);
-  }
-  assert.ok(await page.locator('.shop-tabs').evaluate(el=>[...el.querySelectorAll('button')].every(b=>b.scrollWidth<=b.clientWidth&&b.getBoundingClientRect().right<=1280)),'shop category labels fit the 16:9 screen');
-  for(const id of ['cap','roundGlasses','goggles','catEars','headphones','viking','horns','ninja','knight']){
-   await page.locator('.shop-card[data-item="'+id+'"]').click();await page.locator('#shop-buy').click();
-   assert.equal(await page.evaluate(()=>window.__SHAROBESY__.decorations.head),id,'selected accessory must reach the real game hero');
-   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('sharobesy.wardrobe.v1')).outfit.head),id);
-  }
-  await page.locator('.shop-card[data-item="headphones"]').click();await page.locator('#shop-buy').click();
-  await readyArt();
-  await page.screenshot({path:'dist/deploy-review/shop.png'});
-  await page.locator('#shop-wardrobe').click();assert.equal(await page.locator('#wear-headphones').getAttribute('aria-pressed'),'true');
-  await page.getByRole('button',{name:'Повернуть влево',exact:true}).click({clickCount:3});
-  assert.deepEqual(await page.evaluate(()=>({seed:window.__SHAROBESY__.skin.seed,base:window.__SHAROBESY__.design.base,accent:window.__SHAROBESY__.design.accent,pattern:window.__SHAROBESY__.design.pattern})),identity,'demo pictures must never replace the player identity');
-  await readyArt();
-  await page.screenshot({path:'dist/deploy-review/fitting.png'});
-  await page.locator('#menu-back').click();await page.reload();await page.waitForFunction(()=>window.__SHAROBESY__?.fps>0);
-  assert.equal(await page.evaluate(()=>window.__SHAROBESY__.decorations.head),'headphones','equipment survives a full game reload');
+  assert.equal(await page.locator('.fitting-tabs button[data-category=surfaces]').count(),1);
+  assert.ok(await page.locator('.outfit-summary').textContent().then(t=>t.includes('Поверхность')));
+  await readyArt();await page.screenshot({path:'dist/deploy-review/fitting.png'});
+  await page.setViewportSize({width:960,height:540});await page.waitForFunction(()=>document.querySelector('#stage').clientWidth===960);await readyArt();await page.screenshot({path:'dist/deploy-review/fitting-mobile.png'});
+  await page.setViewportSize({width:1440,height:720});await page.waitForFunction(()=>document.querySelector('#stage').clientWidth===1280);await page.screenshot({path:'dist/deploy-review/fitting-wide.png'});
+  await page.setViewportSize({width:1280,height:720});
+  await page.locator('.fitting-tabs [data-category=surfaces]').click();await page.locator('#wear-surface-gloss').click();
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('sharobesy.wardrobe.v1')).coins),100,'preview never charges');
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('sharobesy.wardrobe.v1')).outfit.surface),undefined,'preview never saves');
+  await readyArt();await page.screenshot({path:'dist/deploy-review/surfaces.png'});
+  await page.locator('#menu-back').click();await page.locator('#menu-profile').click();
+  await page.locator('.fitting-tabs [data-category=surfaces]').click();assert.equal(await page.locator('#wear-native').getAttribute('aria-pressed'),'true');
+  await page.locator('#wear-surface-gloss').click();
+  await page.locator('.fitting-tabs [data-category=makeup]').click();for(const id of ['liner','blush','freckles'])await page.locator('#wear-'+id).click();
+  await page.locator('.fitting-tabs [data-category=headwear]').click();await page.locator('#wear-cap').click();
+  await page.locator('.fitting-tabs [data-category=glasses]').click();await page.locator('#wear-roundGlasses').click();
+  await page.locator('.fitting-tabs [data-category=accessories]').click();await page.locator('#wear-headphones').click();
+  await readyArt();await page.screenshot({path:'dist/deploy-review/combined-look.png'});
+  await page.locator('#fitting-apply').click();
+  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('sharobesy.wardrobe.v1')));
+  assert.equal(saved.coins,59);assert.equal(saved.outfit.surface,'surface-gloss');assert.equal(saved.outfit.head,'cap');assert.equal(saved.outfit.eyes,'roundGlasses');assert.equal(saved.outfit.audio,'headphones');assert.equal(saved.outfit.liner,'liner');assert.equal(saved.outfit.blush,'blush');assert.equal(saved.outfit.freckles,'freckles');
+  await page.locator('#menu-help').click();assert.equal(await page.locator('.shop-tabs button').count(),4);
+  assert.equal(await page.locator('.shop-categories [data-category=surfaces]').count(),1);
+  assert.ok(await page.locator('.shop-card img').evaluateAll(imgs=>imgs.every(im=>im.src.includes('/assets/catalogue/')&&im.src.endsWith('-product.webp'))));
+  await readyArt();await page.screenshot({path:'dist/deploy-review/shop.png'});
+  const pausedFrames=await page.evaluate(()=>({world:window.__SHAROBESY__.worldRenderFrames,portrait:window.__SHAROBESY__.portraitRenderFrames}));await page.waitForTimeout(300);
+  assert.deepEqual(await page.evaluate(()=>({world:window.__SHAROBESY__.worldRenderFrames,portrait:window.__SHAROBESY__.portraitRenderFrames})),pausedFrames,'static shop must not continuously render 3D');
+  const columns=await page.locator('#game-menu').evaluate(el=>{const r=s=>{const b=el.querySelector(s).getBoundingClientRect();return {left:b.left,right:b.right};};return [r('.shop-categories'),r('.shop-grid'),r('.shop-detail')];});assert.ok(columns[0].right<columns[1].left&&columns[1].right<columns[2].left);
+  for(const [category,count]of [['surfaces',5],['makeup',3],['headwear',5],['glasses',2],['masks',1],['accessories',3],['marks',3]]){await page.locator('.shop-categories [data-category='+category+']').click();assert.equal(await page.locator('.shop-card').count(),count);}
+  await page.locator('#shop-premium').click();assert.equal(await page.locator('.shop-card').count(),5);await readyArt();await page.screenshot({path:'dist/deploy-review/premium.png'});
+  await page.locator('.shop-tabs [data-section=sets]').click();assert.equal(await page.locator('.set-card').count(),2);await readyArt();await page.screenshot({path:'dist/deploy-review/sets.png'});
+  await page.locator('.set-card').first().click();assert.equal(await page.locator('#wear-headphones').getAttribute('aria-pressed'),'true');await page.locator('#menu-back').click();
+  await page.reload();await page.waitForFunction(()=>window.__SHAROBESY__?.fps>0);
+  assert.equal(await page.evaluate(()=>window.__SHAROBESY__.decorations.audio),'headphones','equipment survives reload');
+  assert.deepEqual(await page.evaluate(()=>({seed:window.__SHAROBESY__.skin.seed,base:window.__SHAROBESY__.design.base,accent:window.__SHAROBESY__.design.accent,pattern:window.__SHAROBESY__.design.pattern})),identity,'native identity must not be overwritten');
   await page.locator('#menu-play').click();await page.locator('#menu-free').click();
   assert.equal(await page.locator('#game-menu').isVisible(),false);
   await readyArt();

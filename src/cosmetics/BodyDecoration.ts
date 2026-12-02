@@ -68,8 +68,9 @@ export class BodyDecoration extends T.Group {
     c.save();c.shadowColor='#ffe02e';c.shadowBlur=.13;c.fillStyle='#c95118';star(0,0,.24);c.fillStyle='#ffe02e';star(0,0,.21);c.shadowBlur=0;c.fillStyle='#fff69b';star(-.04,-.05,.055);for(const [x,y,r] of [[-.35,-.12,.035],[.32,.08,.03],[.28,-.22,.02]] as const)star(x,y,r);c.restore();
   }
   if(id==='blush'){
-    c.save();const glow=c.createRadialGradient(0,0,.01,0,0,.45);glow.addColorStop(0,'#ff8cad88');glow.addColorStop(1,'#ff8cad00');c.fillStyle=glow;c.beginPath();c.ellipse(0,0,.46,.27,0,0,Math.PI*2);c.fill();c.rotate(-.35);
-    for(let i=-1;i<=1;i++){c.beginPath();c.moveTo(i*.14-.06,.10);c.quadraticCurveTo(i*.14+.01,-.01,i*.14+.08,-.10);c.lineWidth=.035;c.strokeStyle='#ffd3de99';c.stroke();}c.restore();
+    c.save();const glow=c.createRadialGradient(0,0,.01,0,0,.36);glow.addColorStop(0,'#ff8cad55');glow.addColorStop(1,'#ff8cad00');c.fillStyle=glow;c.beginPath();c.ellipse(0,0,.36,.19,0,0,Math.PI*2);c.fill();
+    // Crisp pink cheek strokes stay colourful on cyan/green bodies; a large translucent red patch turns grey there.
+    for(let i=-1;i<=1;i++){c.beginPath();c.moveTo(i*.14-.045,.075);c.quadraticCurveTo(i*.14+.01,-.01,i*.14+.065,-.075);c.lineWidth=.039;c.strokeStyle='#ff70a2';c.stroke();}c.restore();
   }
   if(id==='rune'){
     c.save();c.strokeStyle='#551027';c.lineWidth=.027;

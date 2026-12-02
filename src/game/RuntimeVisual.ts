@@ -1,3 +1,4 @@
+import {surfaceDesign,type Outfit} from './Wardrobe';
 import {BodyDecoration} from '../cosmetics/BodyDecoration';
 import * as T from 'three';
 import {HeadDecor} from './HeadDecor';
@@ -39,6 +40,13 @@ export class RuntimeVisual extends T.Group {
  readonly rollingBody:T.Group;readonly face:RuntimeFace;private sample:SkinSample;private clearanceOrientation=new T.Quaternion();
  constructor(readonly design:SkinDesign,atlas:AnimationAtlas,textures:T.Texture[],mood:Mood,private readonly environment?:T.Texture,experimentalFace=true){super();this.decorations=new HeadDecor(design.seed,design.base,undefined,environment);this.add(this.decorations);this.design=limitProtrusions(design);design=this.design;this.sample=new SkinSample(textures[0],'sly',environment);this.sample.face.visible=false;this.sample.apply(design);this.rollingBody=this.sample.rollingBody;this.face=new RuntimeFace(atlas,textures,mood,design.base,environment,experimentalFace);if(this.face.experimentalFace)this.face.experimentalFace.browStyle=browStyleForSeed(design.seed);this.add(this.sample,this.face,this.sandCoat);clipFaceToWater(this.face);}
  private skullPaint?:BodyDecoration;
+ private makeup:BodyDecoration[]=[];private surfaceId:Outfit['surface'];
+ setSurface(id:Outfit['surface']){if(this.surfaceId===id)return;this.surfaceId=id;const q=this.rollingBody.quaternion.clone();this.sample.apply(surfaceDesign(this.design,id));this.rollingBody.quaternion.copy(q);}
+ private setMakeup(outfit:Outfit){
+  for(const layer of this.makeup){this.face.remove(layer);layer.dispose();}this.makeup=[];
+  if(this.face.experimentalFace)this.face.experimentalFace.eyeMakeup.liner=outfit.liner==='liner';
+  for(const [id,color] of [['blush','#ff8cad'],['freckles','#965840']] as const)if(outfit[id]===id){const layer=new BodyDecoration();layer.setTattoo({id,color,u:.25,v:.55,scale:id==='blush'?.27:.32,excludeFace:false});layer.children[0].renderOrder=id==='blush'?1:2;this.face.add(layer);this.makeup.push(layer);}
+ }
  setSkull(enabled:boolean){
   this.face.setSkull(enabled);
   if(enabled&&!this.skullPaint){
@@ -50,6 +58,7 @@ export class RuntimeVisual extends T.Group {
   if(this.skullPaint)this.skullPaint.visible=enabled;
  }
  setOutfit(outfit:HeadDecor['style']){
+  this.setSurface(outfit.surface);this.setMakeup(outfit);
   this.remove(this.decorations);this.decorations.dispose();
   this.decorations=new HeadDecor(this.design.seed,this.design.base,outfit,this.environment);this.add(this.decorations);this.updateDecorations();
  }
@@ -62,6 +71,7 @@ export class RuntimeVisual extends T.Group {
  }
  dispose(){
   if(this.skullPaint){this.face.remove(this.skullPaint);this.skullPaint.dispose();}
+  this.makeup.forEach(layer=>{this.face.remove(layer);layer.dispose();});this.makeup=[];
   this.decorations.dispose();this.sample.dispose();this.face.traverse(o=>{if(o instanceof T.Mesh){o.geometry.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material])m.dispose();}});
   this.sandCoat.geometry.dispose();(this.sandCoat.material as T.Material).dispose();
  }

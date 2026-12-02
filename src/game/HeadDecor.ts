@@ -21,6 +21,7 @@ export class HeadDecor extends T.Group {
  readonly style:ReturnType<typeof decorForSeed>;
  constructor(seed:number,_base:string,outfit=decorForSeed(seed),environment?:T.Texture){super();this.name='head-decor';this.style={...outfit};
   if(this.style.head!=='none'&&this.style.head in atelierAccessories)this.add(new AtelierAccessories(this.style.head as keyof typeof atelierAccessories,environment));
+  for(const id of [this.style.eyes,this.style.audio])if(id&&id!=='none'&&id in atelierAccessories)this.add(new AtelierAccessories(id as keyof typeof atelierAccessories,environment));
   const add=(parts:T.BufferGeometry[],color:number,metal=false)=>{if(!parts.length)return;const geometry=mergeGeometries(parts.map(g=>g.index?g.toNonIndexed():g));parts.forEach(g=>g.dispose());const material=new T.MeshStandardMaterial({color,roughness:metal?.38:.65,metalness:metal?.35:0});const mesh=new T.Mesh(geometry,material);if(!metal)material.side=T.DoubleSide;mesh.castShadow=true;this.add(mesh);};
   const metal:T.BufferGeometry[]=[],detail:T.BufferGeometry[]=[];
   if(this.style.head==='crown'){
@@ -43,7 +44,7 @@ export class HeadDecor extends T.Group {
    if(typeof document!=='undefined'){
     material.map=paintTexture(mark);
    }
-   const paint=new T.Mesh(geometry,material);paint.name='surface-paint';paint.castShadow=true;this.add(paint);
+   const paint=new T.Mesh(geometry,material);paint.name='surface-paint';paint.renderOrder=3;paint.castShadow=true;this.add(paint);
   }
  }
  update(heading:number){this.rotation.y=heading;}

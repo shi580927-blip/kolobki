@@ -5,97 +5,74 @@
 #game-menu:is([data-screen=profile],[data-screen=shop])>p{z-index:4;top:18px;right:24px;max-width:610px;height:48px;display:flex;align-items:center;margin:0;padding:7px 22px;border:3px solid #dcb3ff;border-radius:26px;background:linear-gradient(#9860dc,#532d99 56%,#34216e);box-shadow:inset 0 3px #fff7,0 4px #33135d;font-size:19px;font-weight:900;color:#fff8ea}
 #game-menu:is([data-screen=profile],[data-screen=shop]) button{font-family:inherit;font-weight:900;transition:filter .1s,box-shadow .1s}
 #game-menu:is([data-screen=profile],[data-screen=shop]) button:active{filter:brightness(.96);transform:translateY(2px)}
-/* FITTING: live hero and four smaller catalogue mannequins, as on the reference. */
+/* A single fitting room: catalogue left, live player in the centre, equipped layers right. */
 #game-menu[data-screen=profile] .menu-actions{inset:0;margin:0;padding:0;z-index:2}
-#game-menu[data-screen=profile]>h2{padding-left:28px;min-width:352px;text-align:center}
-#game-menu[data-screen=profile]>h2::before{content:'';display:inline-block;vertical-align:middle;width:37px;height:31px;margin-right:12px;background:#ffdf2b;filter:drop-shadow(0 2px #854176);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 34'%3E%3Cpath d='M17 9c-5-6 6-10 7-4 1 3-4 5-4 8L4 26c-2 2-1 4 2 4h28c3 0 4-2 2-4L20 13' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
-#hud:has(#game-menu[data-screen=profile]:not([hidden])) #portrait{left:419px;top:63px;width:408px;height:408px;z-index:9}
-#game-menu[data-screen=profile] .wardrobe-stage{left:403px;top:338px;width:440px;height:91px;z-index:3}
-#game-menu[data-screen=profile] .wardrobe-podium{left:0;bottom:14px;width:440px;height:72px;border:6px solid #e9b0ff;border-radius:50%;background:radial-gradient(ellipse,#fff8af 0%,#ffe94b 32%,#ffbd10 48%,#fff2ab 50%,#de9afa 55%,#8d45c4 70%,#552181 95%);box-shadow:inset 0 5px 5px #fff9,0 8px #632895,0 14px #c37ee7,0 19px #672d93,0 24px 18px #48216b4d,0 -2px 18px #fff46caa}
-#game-menu[data-screen=profile] .fitting-turn{top:281px;width:59px;height:67px;min-height:0;padding:0;margin:0;border:4px solid #fff2a2;border-radius:33px;background:linear-gradient(#fff891,#ffdc31 33%,#ffb710 82%);color:#67237e;font-size:40px;line-height:1;box-shadow:inset 0 4px #fffb,0 5px #b96731,0 0 0 2px #a8519b;z-index:10;text-shadow:0 2px #fff6}
-#game-menu[data-screen=profile] #fitting-turn-\-1{left:359px}#game-menu[data-screen=profile] #fitting-turn-1{left:832px}
-.fitting-cast{position:absolute;inset:0;pointer-events:none;z-index:1}
-.fitting-cast>div{position:absolute;top:243px;width:148px;height:148px}
-.fitting-cast>div:nth-child(1){left:46px;top:236px}.fitting-cast>div:nth-child(2){left:209px;top:217px}.fitting-cast>div:nth-child(3){left:865px;top:231px}.fitting-cast>div:nth-child(4){left:908px;top:264px;width:104px;height:104px}
-.fitting-cast img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 3px #461e7c44);z-index:1;transform:scale(1.32);transform-origin:50% 85%}
-.fitting-cast>div::after{content:'';position:absolute;bottom:1px;left:7%;width:86%;height:23px;border:3px solid #d2a1fa;border-radius:50%;background:radial-gradient(ellipse,#fff3a5 20%,#ffce23 41%,#bd75df 50%,#6c3995 85%);box-shadow:0 5px #67427d,0 7px 5px #42246440}
-#game-menu[data-screen=profile] .outfit-summary{right:22px;top:91px;width:244px;height:305px;padding:10px 10px 12px;border:4px solid #c68ff1;border-radius:29px;background:linear-gradient(135deg,#e1b0ff,#b378e1 46%,#7a41b1);box-shadow:inset 0 0 0 3px #f9e4ff,0 5px #43176a,0 10px 13px #53297c3d;z-index:5}
-#game-menu[data-screen=profile] .outfit-summary h3{margin:-9px -9px 11px;padding:12px 3px;border:4px solid #fff6ac;border-radius:27px;background:linear-gradient(#fff889,#ffdf23 40%,#ffb10a 90%);color:#602176;font-size:24px;text-shadow:0 2px #fff5;box-shadow:inset 0 2px white,0 4px #bd6b37}
-#game-menu[data-screen=profile] .outfit-summary>div{height:68px;margin:6px 0;padding:4px 7px;gap:5px;border:2px solid #fff4ff;border-radius:17px;background:linear-gradient(#fffdf4,#f0ddff);box-shadow:0 2px #9161bd40}
-#game-menu[data-screen=profile] .outfit-summary img{width:55px;height:55px;object-fit:contain;transform:scale(1.2)}
-#game-menu[data-screen=profile] .outfit-summary small{font-size:12px;color:#72418d}#game-menu[data-screen=profile] .outfit-summary strong{font-size:14px;line-height:1.08;font-weight:1000}#game-menu[data-screen=profile] .outfit-summary b{flex:0 0 23px}
-#game-menu[data-screen=profile] .fitting-tabs{left:28px;top:394px;height:49px;gap:6px;z-index:5}
-#game-menu[data-screen=profile] .fitting-tabs button{height:49px;min-height:0;width:211px;padding:7px 18px;font-size:22px!important;border:4px solid #e5baff!important;border-radius:28px 28px 5px 5px!important;background:linear-gradient(#d58bff,#9a4fdc 28%,#5a248f 90%)!important;box-shadow:inset 0 4px #fff8,0 3px #4a1c77;text-shadow:0 2px #4e2172}
-#game-menu[data-screen=profile] .fitting-tabs button[aria-pressed=true]{background:linear-gradient(#fffca4,#ffe13a 30%,#ffbb12 85%)!important;color:#602279!important;border-color:#fff6b2!important;text-shadow:0 1px #fff8}
-#game-menu[data-screen=profile] .fitting-rail{left:23px;right:23px;top:439px;height:191px;overflow-y:hidden;padding:10px 15px 12px;gap:11px;border:5px solid #c782f0;border-radius:30px;background:linear-gradient(#d89bff,#b97ce5 28%,#8851bc 87%);box-shadow:inset 0 0 0 3px #f2d3ff,inset 0 7px 8px #fff5,0 5px #57257b,0 9px 12px #54256844;z-index:10;scrollbar-width:thin;scrollbar-color:#f1ccff #8d54ba}
-#game-menu[data-screen=profile] .fitting-rail .wardrobe-card{flex:0 0 164px;width:164px;max-width:none;height:151px;min-height:151px;padding:4px 5px;margin:0;display:flex;align-items:center;justify-content:flex-start;gap:1px;border:3px solid #fff0bf;border-radius:23px;background:linear-gradient(#fff9e9,#f9dfeb 56%,#eed5f4);box-shadow:inset 0 3px white,0 4px #7a448d;font-size:15px;color:#362047;line-height:1.08;text-shadow:none;overflow:hidden;opacity:1}
-#game-menu[data-screen=profile] .fitting-rail .wardrobe-card img{width:120px;height:88px;margin:0;object-fit:contain;transform:scale(1.35);transform-origin:50% 58%}
-#game-menu[data-screen=profile] .wardrobe-card strong{display:flex;align-items:center;justify-content:center;flex:1;min-height:30px;font-size:14px;font-weight:1000;line-height:1.04;z-index:1}
-#game-menu[data-screen=profile] .wardrobe-card>span{display:block;min-width:91px;padding:3px 9px;border-radius:13px;background:linear-gradient(#a975d1,#6c409e);color:white;font-size:13px;font-weight:900;box-shadow:inset 0 1px #fff8;z-index:1}
-#game-menu[data-screen=profile] .wardrobe-card[aria-pressed=true]{border-color:#fff395;background:linear-gradient(#fff6b0,#ffed8c 40%,#ffe89e);box-shadow:inset 0 0 0 2px #ffbd1a,0 0 0 3px #ffce22,0 4px #955e3a,0 0 15px #ffea82}
-#game-menu[data-screen=profile] #menu-back,#game-menu[data-screen=profile] #fitting-shop{top:642px;bottom:auto;height:62px;min-height:62px;margin:0;border:4px solid #e2b2ff;border-radius:35px;background:linear-gradient(#d393ff,#a25de0 24%,#612995 86%);box-shadow:inset 0 4px #fff9,0 5px #502172,0 0 0 2px #9c5bcb;font-size:26px;text-shadow:0 3px #4c1d62;z-index:5}
-#game-menu[data-screen=profile] #menu-back{left:28px;width:232px;right:auto}
-#game-menu[data-screen=profile] #fitting-shop{left:425px;right:auto;width:432px;border-color:#fff5a8;background:linear-gradient(#fffda0,#ffe035 30%,#ffb50b 85%);color:#61247a;box-shadow:inset 0 4px white,0 5px #ae5b35,0 0 0 3px #efa720;font-size:30px;text-shadow:0 2px #fff6}
-/* SHOP: collection / catalogue / selected item, keeping working categories and purchases. */
-#game-menu[data-screen=shop]>h2{left:25px;top:92px;min-width:222px;text-align:center;font-size:28px}
-#game-menu[data-screen=shop] .menu-actions{left:20px;right:20px;top:154px;bottom:13px;padding:0;border:5px solid #ca81f1;border-radius:33px;background:linear-gradient(135deg,#bb74ecf2,#8a43b7f5 38%,#62258eec);box-shadow:inset 0 0 0 3px #f2ccff,inset 0 8px 7px #fff5,0 6px #46186f,0 10px 16px #4d216533;z-index:2}
-#game-menu[data-screen=shop] .shop-tabs{left:246px;top:-67px;width:965px;gap:5px;grid-template-columns:.65fr 1.55fr .8fr .8fr 1.2fr 1fr}
-#game-menu[data-screen=shop] .shop-tabs button{height:58px;min-height:58px;min-width:0;padding:8px 6px;border:4px solid #deb2ff;border-radius:28px 28px 10px 10px;font-size:19px;background:linear-gradient(#d58bff,#a658e0 25%,#60258f 85%);box-shadow:inset 0 4px #fff8,0 4px #502175;text-shadow:0 2px #4b1c6d}
-#game-menu[data-screen=shop] .shop-tabs button[aria-pressed=true]{border-color:#fff7a9;background:linear-gradient(#fffbb0,#ffe332 35%,#ffba13 90%);color:#602279;box-shadow:inset 0 4px white,0 4px #b16b39;text-shadow:0 2px #fff7}
-#game-menu[data-screen=shop] .shop-collection{position:absolute;left:12px;top:14px;width:184px;height:447px;padding:9px 11px;border:4px solid #e4afff;border-radius:26px;background:linear-gradient(#c982ef,#a35cd2 38%,#8041b5 95%);box-shadow:inset 0 0 0 2px #f6d9ff,0 4px #512176;text-align:center}
-.shop-collection h3{margin:-7px -9px 2px;padding:11px 2px;font-size:17px;background:linear-gradient(#e3a5ff,#b969ed 30%,#823ac0);border-radius:21px 21px 13px 13px;border-bottom:3px solid #dfa1f9;text-shadow:0 2px #4a186d}
-.shop-collection>img{display:block;width:138px;height:125px;object-fit:contain;margin:1px auto;transform:scale(1.14)}.shop-collection>strong{display:block;min-height:30px;font-size:15px;line-height:1.1;color:#fff7d6}
-.shop-collection>div{margin:9px 0;padding:8px 6px;border:2px solid #fbe0ff;border-radius:17px;background:linear-gradient(#f9ddff,#cc93f1);box-shadow:inset 0 2px white,0 3px #75459a;color:#4a226b;text-shadow:none}.shop-collection small{display:block;font-size:12px;font-weight:900}.shop-collection b{display:block;margin-top:2px;font-size:26px;line-height:1;color:#65268b;text-shadow:0 2px #fff8}
-#game-menu[data-screen=shop] .shop-collection p{position:static;margin:12px 0 0;padding:0;background:none;border:0;font-size:13px;line-height:1.25;color:#fff8de;text-shadow:0 1px #572772}
-#game-menu[data-screen=shop] .shop-showcase{left:209px;top:14px;width:740px;height:153px;padding:10px 17px;display:grid;grid-template-columns:285px repeat(3,1fr);border:4px solid #eda6ff;border-radius:27px;background:radial-gradient(ellipse at 76% 70%,#fa9fed,#ac43df 40%,#54218b 85%);box-shadow:inset 0 0 0 2px #ffd5ff,inset 0 0 20px #e76fff,0 4px #4a156f;overflow:hidden}
-#game-menu[data-screen=shop] .shop-showcase h3{max-width:250px;font-size:27px;line-height:1.04;color:#ffef63;text-shadow:0 3px #61246f;margin:0 0 8px;font-weight:1000}
-#game-menu[data-screen=shop] .shop-showcase span{font-size:15px;max-width:250px;line-height:1.2}
-#game-menu[data-screen=shop] .shop-showcase img{position:static;width:100%;height:126px;object-fit:contain;transform:scale(1.14);transform-origin:50% 60%;filter:drop-shadow(0 0 7px #ffe5f9)}
-#game-menu[data-screen=shop] .shop-grid{left:209px;top:181px;width:740px;height:285px;padding:3px 7px 6px 3px;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:136px;gap:11px;scrollbar-width:thin;scrollbar-color:#eab7ff #7a3b9f}
-#game-menu[data-screen=shop] .shop-card{position:relative;padding:3px 6px;gap:0;border:3px solid #fff2bc;border-radius:22px;background:linear-gradient(#fff9ed,#f7e1f3 54%,#e6c7f6);box-shadow:inset 0 3px white,0 4px #54206f;color:#3e2056;overflow:hidden;opacity:1}
-#game-menu[data-screen=shop] .shop-card img{width:133px;height:89px;object-fit:contain;transform:scale(1.35);transform-origin:50% 60%;margin:0}
-#game-menu[data-screen=shop] .shop-card strong{font-size:15px;line-height:1.05;z-index:1;min-height:17px;font-weight:1000}
-#game-menu[data-screen=shop] .shop-card span{font-size:14px;line-height:1;padding:4px 12px;border:1px solid #e7c5fd;background:linear-gradient(#a56bd0,#71409e);box-shadow:inset 0 1px #fff9,0 2px #a580b9;z-index:1}
-#game-menu[data-screen=shop] .shop-card[aria-pressed=true]{border-color:#fff59e;background:linear-gradient(#fff6b7,#ffe784);box-shadow:inset 0 0 0 2px #ffd025,0 0 0 2px #ffcf23,0 4px #985b39,0 0 12px #ffe385}
-#game-menu[data-screen=shop] .shop-detail{right:12px;top:14px;width:260px;height:447px;padding:15px 12px;border:4px solid #edb5ff;border-radius:27px;background:linear-gradient(#fff9e7,#f9ebf4 50%,#ead4fa);box-shadow:inset 0 0 0 3px #ffffdc,0 5px #512475;color:#44215c;text-shadow:none}
-#game-menu[data-screen=shop] .shop-detail::before{content:'ТВОЙ ВЫБОР';display:block;margin:-12px -9px 5px;padding:9px 0;border:3px solid #fff6ab;border-radius:22px;background:linear-gradient(#fff993,#ffe330 35%,#ffb514);box-shadow:inset 0 3px white,0 3px #c17b41;color:#5d2275;font-size:21px;font-weight:1000;text-shadow:0 2px #fff6}
-#game-menu[data-screen=shop] .shop-detail>img{width:221px;height:183px;object-fit:contain;transform:scale(1.25);transform-origin:50% 60%;margin:1px 0 2px}
-#game-menu[data-screen=shop] .shop-detail h3{position:relative;font-size:22px;margin:0 0 7px;line-height:1.05;font-weight:1000;z-index:1}
-#game-menu[data-screen=shop] .shop-detail p{font-size:15px;line-height:1.2;margin:7px 0 12px;min-height:34px;color:#744682}
-#game-menu[data-screen=shop] #shop-buy{min-height:58px;width:100%;font-size:24px;border:3px solid #f0ffb6;border-radius:31px;background:linear-gradient(#d8fb75,#8bd433 35%,#47a120);box-shadow:inset 0 4px #fff9,0 4px #33781b;color:#fffde8;text-shadow:0 3px #3d781e}
-#game-menu[data-screen=shop] .shop-detail .shop-hint{font-size:12px;margin-top:9px;line-height:1.1;min-height:0}
-#game-menu[data-screen=shop] #menu-back,#game-menu[data-screen=shop] #shop-wardrobe{bottom:12px;height:57px;min-height:57px;margin:0;border:4px solid #ddb0ff;border-radius:32px;box-shadow:inset 0 4px #fff8,0 4px #49206b;font-size:23px;background:linear-gradient(#d38bfb,#9e57d4 25%,#60278f 88%);color:#fff6ec}
-#game-menu[data-screen=shop] #menu-back{left:14px;width:225px}
-#game-menu[data-screen=shop] #shop-wardrobe{right:14px;width:260px;background:linear-gradient(#fffca1,#ffe13a 35%,#ffb914);border-color:#fff5ac;color:#602778;text-shadow:0 1px #fff8;box-shadow:inset 0 4px white,0 4px #b56d36}
-
-#game-menu[data-screen=shop]>h2{border-color:#fff4a2;background:linear-gradient(#fffba2,#ffe233 34%,#ffb70b 88%);color:#62247e;text-shadow:0 2px #fff7;box-shadow:inset 0 4px white,0 4px #bb6c36,0 0 0 2px #d99035}
-/* Reserve space for the insufficient-coins hint, including two-line item names. */
-#game-menu[data-screen=shop] .shop-detail:has(.shop-hint)>img{height:145px}
-#game-menu[data-screen=shop] .shop-detail .shop-hint{margin:7px 0 0;line-height:1.1}
-/* Catalogue art is fitted once during the build; avoid enlarging into neighbouring cards. */
-#game-menu[data-screen=profile] .fitting-cast>div:nth-child(3){left:849px;top:237px;width:92px;height:118px}
-#game-menu[data-screen=profile] .fitting-cast>div:nth-child(4){left:946px;top:251px;width:63px;height:100px}
-#game-menu[data-screen=profile] .fitting-cast img{transform:none;width:100%;height:100%}
-#game-menu[data-screen=profile] #fitting-turn-1{left:786px}
-#game-menu[data-screen=profile] .fitting-rail{left:24px;right:24px;padding-left:34px;padding-right:34px;scrollbar-width:none;overflow-y:hidden;scroll-behavior:smooth;overscroll-behavior:contain}
-#game-menu[data-screen=profile] .fitting-rail::-webkit-scrollbar{display:none}
-#game-menu[data-screen=profile] .fitting-scroll{position:absolute;top:491px;width:37px;height:64px;min-height:0;margin:0;padding:0;border:3px solid #fff4ad;border-radius:22px;background:linear-gradient(#fffaa2,#ffcc25 40%,#ffb20e);box-shadow:inset 0 3px #fff9,0 4px #ad643a;color:#6b247f;font-size:30px;text-shadow:0 2px #fff9;z-index:11}
-#game-menu[data-screen=profile] #fitting-scroll-\-1{left:22px}#game-menu[data-screen=profile] #fitting-scroll-1{right:22px}
-#game-menu[data-screen=profile] .fitting-rail .wardrobe-card img{transform:none;height:88px;width:123px}
-#game-menu[data-screen=shop] .shop-card img{transform:none;width:150px;height:89px}
-#game-menu[data-screen=shop] .shop-detail>img{transform:none;width:221px;height:183px}
-#game-menu[data-screen=profile] .outfit-summary img{transform:none}
-
-/* Keep both side pairs separate from each other, the hero and the summary panel. */
-#hud:has(#game-menu[data-screen=profile]:not([hidden])) #portrait{left:375px}
-#game-menu[data-screen=profile] .wardrobe-stage{left:359px}
-#game-menu[data-screen=profile] #fitting-turn-\-1{left:315px}
-#game-menu[data-screen=profile] #fitting-turn-1{left:737px}
-#game-menu[data-screen=profile] .fitting-cast>div:nth-child(1){left:40px;top:236px;width:125px;height:148px}
-#game-menu[data-screen=profile] .fitting-cast>div:nth-child(2){left:179px;top:217px;width:126px;height:148px}
-#game-menu[data-screen=profile] .fitting-cast>div:nth-child(3){left:801px;top:237px;width:102px;height:132px}
-#game-menu[data-screen=profile] .fitting-cast>div:nth-child(4){left:910px;top:251px;width:98px;height:128px}
-#game-menu[data-screen=profile] .fitting-scroll[hidden]{display:none}
-#game-menu[data-screen=profile] .fitting-rail,#game-menu[data-screen=profile] .fitting-rail .wardrobe-card{touch-action:pan-x}
-
-#game-menu[data-screen=profile] .fitting-turn{top:310px}
+#game-menu[data-screen=profile]>h2{min-width:330px;text-align:center}
+#game-menu[data-screen=profile] .fitting-tabs{left:26px;right:26px;top:164px;width:auto;height:50px;display:grid;grid-template-columns:.75fr 1.15fr 1.2fr .85fr 1.45fr .65fr .7fr 1.1fr;gap:6px;z-index:5}
+#game-menu[data-screen=profile] .fitting-tabs button{width:auto;height:50px;min-height:0;margin:0!important;padding:5px!important;font-size:17px!important;border:3px solid #e8c1ff!important;border-radius:22px!important;background:linear-gradient(#c47bf5,#7135ae 75%)!important;box-shadow:inset 0 3px #fff8,0 4px #542171}
+#game-menu[data-screen=profile] .fitting-tabs button[aria-pressed=true]{background:linear-gradient(#fff9a3,#ffcb20)!important;color:#57216f!important;border-color:#fff1b1!important;text-shadow:none}
+.fitting-choices{position:absolute;left:25px;top:235px;width:345px;height:370px;border:4px solid #dca4ff;border-radius:29px;background:linear-gradient(#b875e7ed,#7842afee);box-shadow:inset 0 0 0 2px #f4d5ff,0 5px #532474;overflow:hidden}
+.fitting-choices>h3{margin:0;padding:12px 15px;height:48px;font-size:22px;background:#57258e88;text-align:left}
+#game-menu[data-screen=profile] .fitting-rail{position:static;inset:auto;width:auto;height:313px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:145px;gap:10px;padding:12px;border:0;border-radius:0;background:none;box-shadow:none;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#f5cdff #8d54ba;touch-action:pan-y;overscroll-behavior:contain}
+#game-menu[data-screen=profile] .fitting-rail .wardrobe-card{position:relative;inset:auto;width:auto;max-width:none;min-height:0;height:145px;margin:0;padding:5px;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;border:3px solid #fff0c1;border-radius:21px;background:linear-gradient(#fff8e9,#f2d9ed 65%,#e4cdf3);box-shadow:inset 0 2px white,0 3px #652b83;color:#442052;text-shadow:none;opacity:1;overflow:hidden;touch-action:pan-y}
+#game-menu[data-screen=profile] .wardrobe-card img{width:128px!important;height:83px!important;object-fit:contain;transform:none!important;margin:0!important}
+#game-menu[data-screen=profile] .wardrobe-card strong{position:relative;z-index:1;display:block;font-size:14px;line-height:1.05;min-height:28px;max-width:145px}
+#game-menu[data-screen=profile] .wardrobe-card>span:not(.native-surface){position:relative;z-index:1;padding:3px 7px;border-radius:12px;background:#8650b4;color:white;font-size:12px;line-height:1.1}
+#game-menu[data-screen=profile] .wardrobe-card[aria-pressed=true]{border-color:#ffe43c;box-shadow:inset 0 0 0 2px #ffc51c,0 0 0 2px #ffe950;background:linear-gradient(#fff4a8,#ffe281)}
+#game-menu[data-screen=profile] .wardrobe-card[aria-pressed=true]::after{content:'✓';position:absolute;right:4px;top:4px;padding:2px 6px;border-radius:50%;border:2px solid #fff9b6;background:#79bc2b;color:white;z-index:2}
+.native-surface{width:76px;height:76px;display:grid;place-items:center;font-size:40px!important;border:3px solid #fff7bc;border-radius:50%;background:linear-gradient(#e9c4ff,#6d3da6);color:#fff3b4}
+#hud:has(#game-menu[data-screen=profile]:not([hidden])) #portrait{left:405px;top:191px;width:455px;height:455px;z-index:9;pointer-events:none}
+#game-menu[data-screen=profile] .wardrobe-stage{position:absolute;left:406px;top:535px;width:455px;height:65px;z-index:3;pointer-events:none}
+#game-menu[data-screen=profile] .wardrobe-podium{left:0;bottom:0;width:455px;height:70px;border:6px solid #e9b0ff;border-radius:50%;background:radial-gradient(ellipse,#fff8af 0%,#ffe94b 32%,#ffbd10 48%,#fff2ab 50%,#de9afa 55%,#8d45c4 70%,#552181 95%);box-shadow:inset 0 5px 5px #fff9,0 8px #632895,0 14px #c37ee7,0 19px #672d93,0 24px 18px #48216b4d}
+#game-menu[data-screen=profile] .fitting-turn{position:absolute;top:545px;width:51px;height:53px;min-height:0;margin:0;padding:0;font-size:34px;border:3px solid #fff1a8;border-radius:28px;background:linear-gradient(#fff6a0,#ffbd18);color:#612479;box-shadow:inset 0 3px #fffa,0 4px #a96338;z-index:11}
+#game-menu[data-screen=profile] #fitting-turn-\-1{left:390px}#game-menu[data-screen=profile] #fitting-turn-1{left:828px}
+#game-menu[data-screen=profile] .outfit-summary{position:absolute;left:907px;right:auto;top:235px;width:348px;height:370px;padding:9px 10px;border:4px solid #dca4ff;border-radius:29px;background:linear-gradient(#b875e7ed,#7842afee);box-shadow:inset 0 0 0 2px #f4d5ff,0 5px #532474;z-index:5}
+#game-menu[data-screen=profile] .outfit-summary h3{height:46px;line-height:24px;margin:-7px -8px 8px;padding:8px 0;border:3px solid #fff4ad;border-radius:25px;background:linear-gradient(#fffaaa,#ffd62b,#ffb51c);color:#602275;font-size:24px;text-shadow:0 1px #fff8}
+#game-menu[data-screen=profile] .outfit-summary>div{height:37px;margin:4px 0;padding:3px 12px;border:2px solid #fff2ff;border-radius:13px;background:linear-gradient(#fffdf5,#f0ddfb);display:block;text-shadow:none;color:#402451}
+#game-menu[data-screen=profile] .outfit-summary small{display:block;font-size:10px;line-height:1;color:#7e5793}
+#game-menu[data-screen=profile] .outfit-summary strong{display:block;font-size:14px;line-height:1.3}
+#game-menu[data-screen=profile] .outfit-summary>div:nth-child(6){height:44px}
+#game-menu[data-screen=profile] .fitting-note{position:absolute;top:615px;left:315px;right:190px;height:20px;margin:0;padding:0;background:none;border:0;font-size:16px;text-align:center;color:#fff4cf;text-shadow:0 2px #512153}
+#game-menu[data-screen=profile] #menu-back,#game-menu[data-screen=profile] #fitting-shop,#game-menu[data-screen=profile] #fitting-reset,#game-menu[data-screen=profile] #fitting-apply{position:absolute;top:650px;bottom:auto;height:54px;min-height:54px;margin:0;border:3px solid #e2b2ff;border-radius:30px;background:linear-gradient(#c882f5,#7034a7);box-shadow:inset 0 3px #fff9,0 4px #502172;color:white;font-size:21px;z-index:11;text-shadow:0 2px #54206d}
+#game-menu[data-screen=profile] #menu-back{left:25px;width:180px;right:auto}
+#game-menu[data-screen=profile] #fitting-reset{left:219px;width:165px}
+#game-menu[data-screen=profile] #fitting-apply{left:405px;width:455px;border-color:#fff4ac;background:linear-gradient(#fffba2,#ffdc29 35%,#ffb20b);color:#5d2475;box-shadow:inset 0 3px white,0 4px #ad6436;font-size:24px;text-shadow:0 1px #fff8}
+#game-menu[data-screen=profile] #fitting-apply:disabled{opacity:.72}
+#game-menu[data-screen=profile] #fitting-shop{left:1020px;width:235px;right:auto}
+/* Shop sections and item categories are independent. */
+#game-menu[data-screen=shop]>h2{left:25px;top:92px;min-width:220px;text-align:center;background:linear-gradient(#fff8a0,#ffd52b,#ffb211);color:#5e2673;border-color:#fff5a9;text-shadow:0 1px #fff9}
+#game-menu[data-screen=shop] .menu-actions{left:20px;right:20px;top:154px;bottom:13px;padding:0;border:5px solid #ca81f1;border-radius:33px;background:linear-gradient(135deg,#bb74ecf2,#8a43b7f5 38%,#62258eec);box-shadow:inset 0 0 0 3px #f2ccff,inset 0 8px 7px #fff5,0 6px #46186f;z-index:2}
+#game-menu[data-screen=shop] .shop-tabs{left:265px;top:-66px;width:940px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#game-menu[data-screen=shop] .shop-tabs button{min-width:0;height:57px;min-height:0;margin:0;padding:8px;border:3px solid #e7bbff;border-radius:26px;font-size:23px;background:linear-gradient(#c67ef2,#7534ac 85%);box-shadow:inset 0 3px #fff8,0 4px #512070}
+#game-menu[data-screen=shop] .shop-tabs button[aria-pressed=true]{background:linear-gradient(#fff9a5,#ffd42a,#ffb615);color:#602576;border-color:#fff3ab;text-shadow:0 1px #fff9}
+.shop-categories{position:absolute;left:13px;top:16px;width:193px;display:flex;flex-direction:column;gap:8px}
+#game-menu[data-screen=shop] .shop-categories button{width:100%;height:46px;min-height:46px;margin:0;padding:6px 8px;font-size:18px;border:3px solid #ddacff;border-radius:20px;background:linear-gradient(#c480ef,#7438ac);box-shadow:inset 0 3px #fff7,0 3px #522171}
+#game-menu[data-screen=shop] .shop-categories button[aria-pressed=true]{background:linear-gradient(#fff49b,#ffca20);color:#5e2671;border-color:#fff6b8;text-shadow:none}
+#game-menu[data-screen=shop] .shop-showcase{left:222px;top:15px;width:982px;height:125px;padding:16px 21px;display:grid;grid-template-columns:400px 120px 120px 1fr;grid-template-rows:1fr 1fr;gap:3px;border:3px solid #f1baff;border-radius:25px;background:radial-gradient(ellipse at 75% 100%,#e77bdb,#963acb 50%,#502084);box-shadow:inset 0 0 0 2px #ffd5ff,0 4px #4c1c6b}
+#game-menu[data-screen=shop] .shop-showcase h3{grid-column:1;grid-row:1;align-self:end;margin:0;font-size:27px;line-height:1.05;color:#fff293}
+#game-menu[data-screen=shop] .shop-showcase span{grid-column:1;grid-row:2;align-self:start;max-width:360px;font-size:16px;line-height:1.2}
+#game-menu[data-screen=shop] .shop-showcase img{position:static;grid-row:1 / 3;width:112px;height:97px;transform:none;object-fit:contain}
+#game-menu[data-screen=shop] .shop-showcase img:nth-of-type(1){grid-column:2}#game-menu[data-screen=shop] .shop-showcase img:nth-of-type(2){grid-column:3}
+#game-menu[data-screen=shop] #shop-premium{grid-column:4;grid-row:1 / 3;margin:0;min-height:0;height:62px;align-self:center;font-size:21px;padding:8px;border:3px solid #fff4b1;border-radius:29px;background:linear-gradient(#fff9a1,#ffd32c,#ffb316);color:#5a2471;text-shadow:0 1px #fff8;box-shadow:inset 0 3px white,0 4px #a35b36}
+.catalogue-heading{position:absolute;left:230px;top:154px;margin:0;font-size:23px;color:#fff5c3}
+#game-menu[data-screen=shop] .shop-grid{left:222px;top:193px;width:670px;height:270px;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:127px;gap:10px;padding:3px 8px 6px 3px;scrollbar-width:thin;scrollbar-color:#e8bcff #7843a3;overflow-y:auto}
+#game-menu[data-screen=shop] .shop-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;width:100%;margin:0;padding:3px 5px;gap:0;border:3px solid #fff0bf;border-radius:21px;background:linear-gradient(#fff9ed,#f1d8ee,#e5caf5);box-shadow:inset 0 2px white,0 3px #512070;color:#422154;text-shadow:none;overflow:hidden}
+#game-menu[data-screen=shop] .shop-card img{width:144px;height:76px;object-fit:contain;transform:none;margin:0}
+#game-menu[data-screen=shop] .shop-card strong{font-size:15px;line-height:1.05;min-height:16px;z-index:1}
+#game-menu[data-screen=shop] .shop-card span{font-size:13px;padding:3px 10px;margin-top:3px;border-radius:13px;background:#8550af;color:#fff9e5;z-index:1}
+#game-menu[data-screen=shop] .shop-card[aria-pressed=true]{background:linear-gradient(#fff7b4,#ffe388);border-color:#ffe048;box-shadow:inset 0 0 0 2px #ffcc25,0 0 0 2px #ffeb67,0 3px #8f5939}
+.premium-badge{position:absolute;left:6px;top:2px;color:#a86a0d;font-size:24px;text-shadow:0 1px #fff0a0}
+#game-menu[data-screen=shop] .shop-detail{right:13px;top:155px;width:296px;height:308px;padding:12px;border:4px solid #e4afff;border-radius:26px;background:linear-gradient(#fff8e6,#eed8f6);box-shadow:inset 0 0 0 2px #fff5bd,0 4px #512472;color:#47245e;text-shadow:none}
+#game-menu[data-screen=shop] .shop-detail::before{display:none}
+#game-menu[data-screen=shop] .shop-detail>img{width:230px;height:119px;object-fit:contain;transform:none;margin:0}
+#game-menu[data-screen=shop] .shop-detail h3{font-size:22px;line-height:1.1;margin:0 0 6px}
+#game-menu[data-screen=shop] .shop-detail p{font-size:14px;line-height:1.15;margin:5px 0 9px;color:#744582;min-height:0}
+#game-menu[data-screen=shop] #shop-buy{width:100%;height:49px;min-height:49px;margin:0;font-size:22px;border:3px solid #edffb3;border-radius:27px;background:linear-gradient(#b9ee68,#62b32a);box-shadow:inset 0 3px #fff8,0 3px #397522;color:white}
+#game-menu[data-screen=shop] .shop-detail .shop-hint{margin:9px 0 0;font-size:12px;min-height:0}
+#game-menu[data-screen=shop] .shop-card.set-card{grid-column:span 1;height:244px;justify-content:flex-start;padding:12px}
+#game-menu[data-screen=shop] .set-card img{height:130px}
+#game-menu[data-screen=shop] .set-card small{font-size:12px;line-height:1.2;margin:8px 0;min-height:40px}
+.catalogue-empty{grid-column:1 / -1;font-size:20px;line-height:1.4;padding:20px}
+#game-menu[data-screen=shop] #menu-back,#game-menu[data-screen=shop] #shop-wardrobe{position:absolute;bottom:12px;height:55px;min-height:55px;margin:0;border:3px solid #e5b7ff;border-radius:29px;background:linear-gradient(#c381ef,#7438a8);box-shadow:inset 0 3px #fff8,0 4px #512071;color:white;font-size:23px}
+#game-menu[data-screen=shop] #menu-back{left:14px;width:193px}
+#game-menu[data-screen=shop] #shop-wardrobe{right:14px;width:295px;background:linear-gradient(#fff9a7,#ffd729,#ffb515);border-color:#fff5ad;color:#602778;text-shadow:0 1px #fff8}
