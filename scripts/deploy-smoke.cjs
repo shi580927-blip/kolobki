@@ -42,7 +42,7 @@ const fs=require('node:fs/promises');
   assert.equal(saved.coins,55);assert.equal(saved.outfit.surface,'surface-gloss');assert.equal(saved.outfit.head,'cap');assert.equal(saved.outfit.eyes,'roundGlasses');assert.equal(saved.outfit.audio,'headphones');assert.equal(saved.outfit.liner,'liner');assert.equal(saved.outfit.blush,'blush');assert.equal(saved.outfit.freckles,'freckles');assert.equal(saved.outfit.lashes,'lashes');
   await page.locator('#menu-help').click();assert.equal(await page.locator('.shop-tabs button').count(),4);
   assert.equal(await page.locator('.shop-categories [data-category=surfaces]').count(),1);
-  assert.ok(await page.locator('.shop-card img').evaluateAll(imgs=>imgs.every(im=>im.src.includes('/assets/catalogue/')&&im.src.endsWith('-product.webp'))));
+  assert.ok(await page.locator('.shop-card img').evaluateAll(imgs=>imgs.every(im=>im.src.includes('/assets/catalogue/')&&new URL(im.src).pathname.endsWith('-product.webp'))));
   await readyArt();await page.screenshot({path:'dist/deploy-review/shop.png'});
   const pausedFrames=await page.evaluate(()=>({world:window.__SHAROBESY__.worldRenderFrames,portrait:window.__SHAROBESY__.portraitRenderFrames}));await page.waitForTimeout(300);
   assert.deepEqual(await page.evaluate(()=>({world:window.__SHAROBESY__.worldRenderFrames,portrait:window.__SHAROBESY__.portraitRenderFrames})),pausedFrames,'static shop must not continuously render 3D');

@@ -19,7 +19,7 @@ function eye(parent:T.Group, side:number) {
   const browCaps=[patch(parent,'brow-inner-cap','#302436',12,8),patch(parent,'brow-outer-cap','#302436',12,8)];
   const shadow=patch(parent,'eyeshadow','#805178',36,8);
   const liner=patch(parent,'eyeliner','#211522',36,6);
-  const lashes=Array.from({length:3},()=>patch(parent,'lash','#211522',12,4));
+  const lashes=Array.from({length:5},()=>patch(parent,'lash','#211522',12,4));
   const corner=patch(parent,'smile-dimple','#763036',20,8);
   const furrow=patch(parent,'forehead-fold','#bb3c41',16,6);
   brow.mesh.material.roughness=.82;
@@ -80,18 +80,23 @@ function eye(parent:T.Group, side:number) {
       const fade=Math.sin(Math.PI*u);
       return [xAt(u),lidPoint(u)+v*.095*fade,eyeRelief(u,1)+.005];
     });
+    const makeupPoint=(x:number,y:number,relief:number):[number,number,number]=>{const radius=Math.hypot(x,y),scale=radius>.985?.985/radius:1;return [x*scale,y*scale,relief];};
     if(changed&&liner.mesh.visible)liner.draw((u,v)=>{
-      const along=Math.min(1,u/.84),wing=Math.max(0,(u-.84)/.16);
-      const width=.035*(.45+.55*Math.sin(Math.PI*along))*(1-wing);
-      // Put the stroke on the visible opening, below the brow, then taper its outer wing.
-      return [xAt(along)+side*.12*wing,lidPoint(along)+.085*wing-width*(1-v),eyeRelief(along,.90)+.022];
+      const along=Math.min(1,u/.78),wing=Math.max(0,(u-.78)/.22);
+      // One approved cat-eye: a sweeping outer band and a broad, lifted, pointed wing.
+      const width=(.014+.055*T.MathUtils.smoothstep(along,.22,1))*Math.pow(1-wing,.8);
+      return makeupPoint(xAt(along)+side*.17*wing,lidPoint(along)+.18*wing+.09*wing*wing-width*(1-v),eyeRelief(along,.90)+.024);
     });
     lashes.forEach((lash,index)=>{
       lash.mesh.visible=makeup.lashes&&!scarred;
       if(!changed||!lash.mesh.visible)return;
-      const root=.74+index*.08;
-      const length=.12+index*.018;
-      lash.draw((u,v)=>[xAt(root)+side*(length*u+.025*u*u+.036*(v-.5)*Math.pow(1-u,.85)),lidPoint(root)+(.115+index*.01)*u+.028*Math.sin(Math.PI*u),eyeRelief(root,.90)+.024+.012*u]);
+      // A fluffy fan of five curved, tapered lashes; their roots track the animated upper lid.
+      const root=.80+index*.04,rootX=xAt(root),rootY=lidPoint(root);
+      const tipX=side*(.87+index*.025),rise=.10-index*.01+(makeup.liner?.12:0);
+      lash.draw((u,v)=>{
+        const width=(.042+.004*Math.sin(index*Math.PI/4))*Math.pow(1-u,1.05);
+        return makeupPoint(mix(rootX,tipX,u)+side*width*(v-.5),rootY+rise*(1-(1-u)**2)+.035*Math.sin(Math.PI*u),eyeRelief(root,.90)+.026+.014*u);
+      });
     });
     if(changed)eyeOutline.draw((u,v)=>{
       const a=2*Math.PI*u,t=(1-Math.cos(a))*.5;

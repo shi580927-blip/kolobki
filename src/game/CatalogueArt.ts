@@ -21,7 +21,7 @@ const recipes:Record<string,{base:string;accent:string;pattern:Pattern;pose:stri
  none:{base:'#26cec4',accent:'#138a9b',pattern:'none',pose:'smile',brow:'classic'}
 };
 export function catalogueRecipe(id:string){return recipes[id]??(id.startsWith('surface-')?{...recipes.none,base:'#24cbbd',accent:'#148e9a',pattern:'tiger' as Pattern}:id==='blush'||id==='freckles'||id==='liner'||id==='lashes'?{...recipes.none,base:'#ac70e3',accent:'#7143a7'}:recipes.none);}
-export function catalogueImage(id:string,mode:CatalogueMode='product'){return import.meta.env.BASE_URL+'assets/catalogue/'+(CATALOGUE_IDS.includes(id)?id:'none')+'-'+mode+'.webp';}
+export function catalogueImage(id:string,mode:CatalogueMode='product'){return import.meta.env.BASE_URL+'assets/catalogue/'+(CATALOGUE_IDS.includes(id)?id:'none')+'-'+mode+'.webp'+(['liner','lashes'].includes(id)?'?art=cat-fluffy-v1':'');}
 
 /** Shop equipment art isolates the product; fitting art keeps its mannequin. */
 export function isolatedCatalogueProduct(id:string,mode:CatalogueMode){const item=GOODS.find(g=>g.id===id);return mode==='product'&&!!item&&['head','eyes','audio'].includes(item.slot);}

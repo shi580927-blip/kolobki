@@ -24,7 +24,7 @@ const fs=require('node:fs/promises');
   assert.ok(boxes.tabs.every(b=>b.inside&&b.unclipped),'reference tabs fit without clipped labels');
   await page.getByRole('button',{name:'Цвет #29c7bf',exact:true}).click();
   assert.equal(await page.evaluate(()=>window.__CHARACTER_STUDIO__.look.design.base),'#29c7bf');
-  await page.getByRole('button',{name:'Стрелки',exact:true}).click();
+  await page.getByRole('button',{name:'Кошачий взгляд',exact:true}).click();
   assert.ok(await page.evaluate(()=>window.__CHARACTER_STUDIO__.look.makeup.includes('liner')));
   await page.getByRole('button',{name:'Повернуть вправо',exact:true}).click();
   assert.ok(await page.evaluate(()=>window.__CHARACTER_STUDIO__.angle>0));
