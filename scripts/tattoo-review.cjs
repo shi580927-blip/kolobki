@@ -79,7 +79,7 @@ async function review() {
     assert.equal(await page.locator('.wardrobe-card').count(),4);
     await page.locator('#menu-back').click();
     await page.locator('#menu-help').click();
-    assert.equal(await page.locator('.shop-card').count(),22);
+    assert.equal(await page.locator('.shop-card').count(),23);
     const balance=await page.evaluate(()=>JSON.parse(localStorage.getItem('sharobesy.wardrobe.v1')).coins??0);
     await page.locator('.shop-card[data-item=crown]').click();
     assert.match(await page.locator('.shop-detail').textContent(),/Королевская корона/);

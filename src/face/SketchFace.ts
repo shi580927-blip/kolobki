@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {protectFaceMaterial,protectedFacePart} from '../cosmetics/FacePaintLayers';
 import {patch} from './ControlFace';
 import {contours,cubic,type Pose,type Curve} from './V5Contours';
 
@@ -81,13 +82,16 @@ function eye(parent:T.Group, side:number) {
     });
     if(changed&&liner.mesh.visible)liner.draw((u,v)=>{
       const along=Math.min(1,u/.84),wing=Math.max(0,(u-.84)/.16);
-      return [xAt(along)+side*.085*wing,lidPoint(along)+.064*wing+v*.023*Math.sin(Math.PI*u),eyeRelief(along,1)+.018];
+      const width=.035*(.45+.55*Math.sin(Math.PI*along))*(1-wing);
+      // Put the stroke on the visible opening, below the brow, then taper its outer wing.
+      return [xAt(along)+side*.12*wing,lidPoint(along)+.085*wing-width*(1-v),eyeRelief(along,.90)+.022];
     });
     lashes.forEach((lash,index)=>{
       lash.mesh.visible=makeup.lashes&&!scarred;
       if(!changed||!lash.mesh.visible)return;
-      const root=.69+index*.085;
-      lash.draw((u,v)=>[xAt(root)+side*(.052*u*u+.016*(v-.5)*(1-u)),lidPoint(root)+.073*u,eyeRelief(root,1)+.021]);
+      const root=.74+index*.08;
+      const length=.12+index*.018;
+      lash.draw((u,v)=>[xAt(root)+side*(length*u+.025*u*u+.036*(v-.5)*Math.pow(1-u,.85)),lidPoint(root)+(.115+index*.01)*u+.028*Math.sin(Math.PI*u),eyeRelief(root,.90)+.024+.012*u]);
     });
     if(changed)eyeOutline.draw((u,v)=>{
       const a=2*Math.PI*u,t=(1-Math.cos(a))*.5;
@@ -238,6 +242,7 @@ export class SketchFace extends T.Group {
   private lastDraw='';
   constructor(env?:T.Texture) {
     super();
+    this.traverse(o=>{if(o instanceof T.Mesh&&protectedFacePart(o.name))for(const m of Array.isArray(o.material)?o.material:[o.material])protectFaceMaterial(m);});
     this.scarLid.mesh.visible=false;this.scarCrease.mesh.visible=false;this.scars.forEach(s=>{for(const layer of Object.values(s))layer.mesh.visible=false;});
     this.traverse(o=>{if(o instanceof T.Mesh){o.material.envMap=env??null;o.material.envMapIntensity=o.name==='sculpted-brow'?.30:.70;}});
     const geom=this.mouth.mesh.geometry, uv=geom.attributes.uv;
@@ -273,7 +278,7 @@ export class SketchFace extends T.Group {
     else if(distance>=.0005)this.settled='';
     const poseKey=this.settled||String(this.time);
     const gaze=.012*Math.sin(this.time*1.7+Math.sin(this.time*.81));
-    const drawKey=[poseKey,Math.round(blink*240),Math.round(gaze*250),color,detail,this.closedScarEye,this.scarScale,this.scarShift,this.scarInk,this.browStyle].join(':');
+    const drawKey=[poseKey,Math.round(blink*240),Math.round(gaze*250),color,detail,this.closedScarEye,this.scarScale,this.scarShift,this.scarInk,this.browStyle,this.paintedLids,this.eyeMakeup.shadow,this.eyeMakeup.liner,this.eyeMakeup.lashes].join(':');
     if(drawKey===this.lastDraw)return;
     this.lastDraw=drawKey;
     this.eyes.forEach((draw,index)=>{const scarred=this.closedScarEye&&index===1;draw(p,scarred?1:blink,color,detail,gaze,poseKey,name==='stunned',name==='rage',scarred,this.browStyle,name==='curious',this.paintedLids,this.eyeMakeup);});

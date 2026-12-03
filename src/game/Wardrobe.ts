@@ -23,10 +23,11 @@ export const GOODS = [
  {id:'surface-plush',slot:'surface',category:'surfaces',name:'Короткий плюш',price:14},
  {id:'liner',slot:'liner',category:'makeup',name:'Дерзкие стрелки',price:4},
  {id:'blush',slot:'blush',category:'makeup',name:'Румянец',price:3},
- {id:'freckles',slot:'freckles',category:'makeup',name:'Веснушки',price:3}
+ {id:'freckles',slot:'freckles',category:'makeup',name:'Веснушки',price:3},
+ {id:'lashes',slot:'lashes',category:'makeup',name:'Мультяшные ресницы',price:4}
 ] as const;
 export type Item=typeof GOODS[number];
-export type Outfit={head:'none'|Extract<Item,{slot:'head'}>['id'];mark:'none'|Extract<Item,{slot:'mark'}>['id'];eyes?:'none'|Extract<Item,{slot:'eyes'}>['id'];audio?:'none'|'headphones';surface?:'none'|Extract<Item,{slot:'surface'}>['id'];liner?:'none'|'liner';blush?:'none'|'blush';freckles?:'none'|'freckles'};
+export type Outfit={head:'none'|Extract<Item,{slot:'head'}>['id'];mark:'none'|Extract<Item,{slot:'mark'}>['id'];eyes?:'none'|Extract<Item,{slot:'eyes'}>['id'];audio?:'none'|'headphones';surface?:'none'|Extract<Item,{slot:'surface'}>['id'];liner?:'none'|'liner';blush?:'none'|'blush';freckles?:'none'|'freckles';lashes?:'none'|'lashes'};
 export type OutfitSlot=keyof Outfit;
 export const PREMIUM_IDS=new Set<string>(['crown','knight','surface-scales','surface-segments','surface-plush']);
 export const SETS=[{id:'curious',name:'Любопытный меломан',items:['catEars','headphones','roundGlasses','star'],image:'catEars'},{id:'viking',name:'Северный характер',items:['viking','stripes','surface-segments'],image:'viking'}] as const;

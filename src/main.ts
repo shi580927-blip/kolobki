@@ -59,7 +59,7 @@ async function start() {
   const stage = document.querySelector<HTMLElement>("#stage")!,
     hud = document.querySelector<HTMLElement>("#hud")!,
     notice = document.querySelector<HTMLElement>("#notice")!;
-  const renderer = new T.WebGLRenderer({
+  const renderer = new T.WebGLRenderer({stencil:true,
     antialias: true,
     preserveDrawingBuffer: true,
   });
@@ -147,7 +147,7 @@ async function start() {
   const events = new R.EventQueue(true);
   const portraitCanvas =
     document.querySelector<HTMLCanvasElement>("#portrait")!;
-  const portraitRenderer = new T.WebGLRenderer({
+  const portraitRenderer = new T.WebGLRenderer({stencil:true,
     canvas: portraitCanvas,
     alpha: true,
     antialias: true,
@@ -455,7 +455,9 @@ async function start() {
     }),
   });
 }
-const launch = new URLSearchParams(location.search).has("catalogue-render")
+const launch = new URLSearchParams(location.search).has("face-paint-review")
+  ? import("./facePaintReview").then(m=>m.startFacePaintReview())
+  : new URLSearchParams(location.search).has("catalogue-render")
   ? import("./catalogueRender").then(m=>m.startCatalogueRender())
   : new URLSearchParams(location.search).has("character-editor")
   ? import("./CharacterStudio").then(m=>m.startCharacterStudio())

@@ -20,7 +20,7 @@ const recipes:Record<string,{base:string;accent:string;pattern:Pattern;pose:stri
  skull:{base:'#63cec7',accent:'#184e66',pattern:'tiger',pose:'sly',brow:'classic'},
  none:{base:'#26cec4',accent:'#138a9b',pattern:'none',pose:'smile',brow:'classic'}
 };
-export function catalogueRecipe(id:string){return recipes[id]??(id.startsWith('surface-')?{...recipes.none,base:'#24cbbd',accent:'#148e9a',pattern:'tiger' as Pattern}:id==='blush'||id==='freckles'||id==='liner'?{...recipes.none,base:'#ac70e3',accent:'#7143a7'}:recipes.none);}
+export function catalogueRecipe(id:string){return recipes[id]??(id.startsWith('surface-')?{...recipes.none,base:'#24cbbd',accent:'#148e9a',pattern:'tiger' as Pattern}:id==='blush'||id==='freckles'||id==='liner'||id==='lashes'?{...recipes.none,base:'#ac70e3',accent:'#7143a7'}:recipes.none);}
 export function catalogueImage(id:string,mode:CatalogueMode='product'){return import.meta.env.BASE_URL+'assets/catalogue/'+(CATALOGUE_IDS.includes(id)?id:'none')+'-'+mode+'.webp';}
 
 /** Shop equipment art isolates the product; fitting art keeps its mannequin. */

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {keepPaintOffFace} from '../cosmetics/FacePaintLayers';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {AtelierAccessories,atelierAccessories} from '../cosmetics/AtelierAccessories';
 export type HeadKind=Outfit['head'];
@@ -44,7 +45,8 @@ export class HeadDecor extends T.Group {
    if(typeof document!=='undefined'){
     material.map=paintTexture(mark);
    }
-   const paint=new T.Mesh(geometry,material);paint.name='surface-paint';paint.renderOrder=3;paint.castShadow=true;this.add(paint);
+   keepPaintOffFace(material);
+   const paint=new T.Mesh(geometry,material);paint.name='surface-paint';paint.renderOrder=3;paint.castShadow=false;this.add(paint);
   }
  }
  update(heading:number){this.rotation.y=heading;}

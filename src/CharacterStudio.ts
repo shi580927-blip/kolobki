@@ -14,7 +14,7 @@ import {readOutfit,type Outfit} from './game/Wardrobe';
 import {bootReady} from './core/BootStatus';
 import background from './assets/fitting-clearing.webp';
 import './characterStudio.css';
-type Makeup='blush'|'freckles'|'liner';
+type Makeup='blush'|'freckles'|'liner'|'lashes';
 interface Look {design:SkinDesign;outfit:Outfit;skull:boolean;makeup:Makeup[];pose:string;brow:SketchFace['browStyle'];accessory:AtelierAccessory;skullTreatment:SkullTreatment}
 const STUDIO_KEY='sharobesy.author.character-studio.v1';
 const clone=<V>(v:V):V=>structuredClone(v);
@@ -26,13 +26,13 @@ export async function startCharacterStudio(){
  const initial:Look={design:designForGame(skinFrom(seed)),outfit:readOutfit(null),skull:false,makeup:[],pose:'neutral',brow:'classic',accessory:'none',skullTreatment:'original'};
  if(study){initial.design=clone(atelierLooks[0].design);initial.accessory='headphones';initial.pose='sly';initial.skullTreatment='open-mask';}
  try{const old=JSON.parse((study?null:localStorage.getItem('sharobesy.author.skin-study.v1'))||'null');if(old){initial.design=validateDesign(old);initial.outfit=readOutfit(old.outfit);}}catch{}
- try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old){initial.design=validateDesign(old.design);initial.outfit=readOutfit(old.outfit);const oldAccessory=old.accessory==='glasses'?'roundGlasses':old.accessory==='zorro'?'ninja':old.accessory;if(Object.hasOwn(atelierAccessories,oldAccessory??''))initial.accessory=oldAccessory;if(['original','native-color','open-mask'].includes(old.skullTreatment))initial.skullTreatment=old.skullTreatment;initial.skull=!!old.skull;initial.makeup=(old.makeup??[]).filter((x:string)=>['blush','freckles','liner'].includes(x));initial.pose=['neutral','smile','sly','angry','curious','surprised'].includes(old.pose)?old.pose:'neutral';if(['classic','elegant','rounded','bold_short'].includes(old.brow))initial.brow=old.brow;}}catch{}
+ try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old){initial.design=validateDesign(old.design);initial.outfit=readOutfit(old.outfit);const oldAccessory=old.accessory==='glasses'?'roundGlasses':old.accessory==='zorro'?'ninja':old.accessory;if(Object.hasOwn(atelierAccessories,oldAccessory??''))initial.accessory=oldAccessory;if(['original','native-color','open-mask'].includes(old.skullTreatment))initial.skullTreatment=old.skullTreatment;initial.skull=!!old.skull;initial.makeup=(old.makeup??[]).filter((x:string)=>['blush','freckles','liner','lashes'].includes(x));initial.pose=['neutral','smile','sly','angry','curious','surprised'].includes(old.pose)?old.pose:'neutral';if(['classic','elegant','rounded','bold_short'].includes(old.brow))initial.brow=old.brow;}}catch{}
  const requested=new URLSearchParams(location.search).get('item');if(study&&requested&&Object.hasOwn(atelierAccessories,requested)){initial.accessory=requested as AtelierAccessory;initial.outfit.head='none';}
  let look=clone(initial),saved=clone(initial),angle=study?-.28:0,tab='Цвет',rolling=false;
  hud.replaceChildren();const root=document.createElement('section');root.id='character-studio';root.style.backgroundImage=`url(${background})`;root.setAttribute('aria-label','Авторский редактор персонажа');hud.append(root);
  root.innerHTML=`<div class="studio-logo" aria-label="Шаробесы">ШАРОБЕСЫ</div><div class="studio-mode">Мастерская образов <span>Авторский просмотр</span></div><h1>Редактор персонажа</h1><nav class="studio-tabs" aria-label="Разделы редактора"></nav><section class="studio-left studio-panel"></section><div class="studio-view" aria-label="Живой 3D-персонаж"></div><div class="studio-podium"><span>⟳</span></div><section class="studio-right studio-panel"></section><aside class="studio-presets studio-panel"><h2>★ Образы</h2><small>Пресеты</small><div></div></aside><footer><button id="studio-back"><span class="studio-action-icon">←</span><span>Назад</span></button><button id="studio-reset"><span class="studio-action-icon">⟳</span><span>Сбросить</span></button><button id="studio-save"><span class="studio-action-icon">✓</span><span>Сохранить</span></button></footer><div class="studio-toast" role="status" aria-live="polite"></div>`;
  const view=root.querySelector<HTMLElement>('.studio-view')!;
- const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(1.5);renderer.setSize(470,405,false);renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1.02;renderer.setClearColor(0,0);view.append(renderer.domElement);
+ const renderer=new T.WebGLRenderer({stencil:true,alpha:true,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(1.5);renderer.setSize(470,405,false);renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1.02;renderer.setClearColor(0,0);view.append(renderer.domElement);
  const scene=new T.Scene(),camera=new T.OrthographicCamera(-1.8,1.8,1.55,-1.55,.1,20);camera.position.set(0,.3,5);camera.lookAt(0,.15,0);
  scene.add(new T.HemisphereLight(0xf0f7ff,0x68865a,1.75));const sun=new T.DirectionalLight(0xfff3df,2.25);sun.position.set(-3,5,7);scene.add(sun);
  const room=new RoomEnvironment(),pmrem=new T.PMREMGenerator(renderer),environment=pmrem.fromScene(room,.04).texture;room.dispose();pmrem.dispose();
@@ -42,7 +42,7 @@ export async function startCharacterStudio(){
  function rebuild(){
   if(body){model.remove(body,face,head,accessory,...layers);body.dispose();face.dispose();head.dispose();accessory.dispose();layers.forEach(l=>l.dispose());}
   body=new SkinSample(texture,'sly',environment);body.face.visible=false;body.apply(look.design);model.add(body);
-  face=new SketchFace(environment);face.browStyle=look.brow;face.eyeMakeup.liner=look.makeup.includes('liner');face.paintedLids=look.skull||look.makeup.length>0;face.updatePose(0,look.pose,0,false,look.design.base,true);model.add(face);
+  face=new SketchFace(environment);face.browStyle=look.brow;face.eyeMakeup.liner=look.makeup.includes('liner');face.eyeMakeup.lashes=look.makeup.includes('lashes');face.paintedLids=look.skull||look.makeup.length>0;face.updatePose(0,look.pose,0,false,look.design.base,true);model.add(face);
   head=new HeadDecor(look.design.seed,look.design.base,study&&look.accessory!=='none'?{...look.outfit,head:'none'}:look.outfit);model.add(head);accessory=new AtelierAccessories(study?look.accessory:'none',environment);model.add(accessory);
   layers=[new BodyDecoration(),new BodyDecoration(),new BodyDecoration()];model.add(...layers);
   layers[0].setTattoo(look.skull?{id:'skull',color:'#ffffff',u:.25,v:.5,scale:1,excludeFace:false}:null);layers[0].setPartialSkull(look.skull&&(!study||look.skullTreatment==='original'));layers[0].setSkullTreatment(study&&look.skull?look.skullTreatment:'original');
@@ -66,7 +66,7 @@ export async function startCharacterStudio(){
   const pattern=section(left,'Узор'),pg=grid(pattern);pg.classList.add('studio-patterns');pattern.querySelector('h2')!.append(accent);
   for(const [id,name]of Object.entries(patterns)){button(pg,name.replace(/^\d+ · /,''),look.design.pattern===id,()=>{look.design.surface='smooth';look.design.pattern=id as Pattern;},orb(id as Pattern));}
   const makeup=section(right,'◉ Макияж'),mg=grid(makeup);mg.classList.add('studio-options');
-  button(mg,'Без макияжа',look.makeup.length===0,()=>{look.makeup=[];}).textContent='⊘';for(const [id,label,icon]of [['liner','Стрелки','⌁'],['blush','Румянец','❥'],['freckles','Веснушки','∴']] as const){const b=button(mg,label,look.makeup.includes(id),()=>{look.makeup=look.makeup.includes(id)?look.makeup.filter(x=>x!==id):[...look.makeup,id];});b.textContent=icon;}
+  button(mg,'Без макияжа',look.makeup.length===0,()=>{look.makeup=[];}).textContent='⊘';for(const [id,label,icon]of [['liner','Стрелки','⌁'],['lashes','Ресницы','≋'],['blush','Румянец','❥'],['freckles','Веснушки','∴']] as const){const b=button(mg,label,look.makeup.includes(id),()=>{look.makeup=look.makeup.includes(id)?look.makeup.filter(x=>x!==id):[...look.makeup,id];});b.textContent=icon;}
   const tattoo=section(right,'ϟ Скин и тату'),tg=grid(tattoo);tg.classList.add('studio-options');
   button(tg,'Без рисунка',!look.skull&&look.outfit.mark==='none',()=>{look.skull=false;look.outfit.mark='none';}).textContent='⊘';
   button(tg,'Черепушка',look.skull,()=>{look.skull=!look.skull;}).textContent='☠';

@@ -11,7 +11,7 @@ export async function startFaceStudy(){
  const stage=document.querySelector<HTMLElement>('#stage')!,hud=document.querySelector<HTMLElement>('#hud')!;
  hud.innerHTML='<div class="brand">ОБРАЗЕЦ ЛИЦА <small>ТРИ ВЫРАЖЕНИЯ · ХУДОЖЕСТВЕННАЯ ПРОВЕРКА</small></div>';
  const controls=document.createElement('div');controls.style.cssText='position:absolute;right:20px;top:24px;pointer-events:auto;display:flex;gap:8px';hud.appendChild(controls);
- const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.toneMapping=T.ACESFilmicToneMapping;stage.appendChild(renderer.domElement);
+ const renderer=new T.WebGLRenderer({stencil:true,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.toneMapping=T.ACESFilmicToneMapping;stage.appendChild(renderer.domElement);
  const scene=new T.Scene();scene.background=new T.Color('#c5cece');
  const hemi=new T.HemisphereLight(0xfff9ee,0x42666a,2);scene.add(hemi);
  const sun=new T.DirectionalLight(0xfff4e3,2);sun.position.set(-4,6,8);scene.add(sun);

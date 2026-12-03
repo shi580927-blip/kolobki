@@ -9,7 +9,7 @@ import {GOODS,readOutfit,surfaceDesign} from './game/Wardrobe';
 import {CATALOGUE_IDS,catalogueRecipe,isolatedCatalogueProduct,type CatalogueMode} from './game/CatalogueArt';
 /** Build-only image studio. No player saves, game physics or animation loop. */
 export async function startCatalogueRender(){
- const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});renderer.setSize(512,512);renderer.setClearColor(0,0);renderer.toneMapping=T.NeutralToneMapping;
+ const renderer=new T.WebGLRenderer({stencil:true,alpha:true,antialias:true,preserveDrawingBuffer:true});renderer.setSize(512,512);renderer.setClearColor(0,0);renderer.toneMapping=T.NeutralToneMapping;
  document.body.replaceChildren(renderer.domElement);
  const pmrem=new T.PMREMGenerator(renderer),room=new RoomEnvironment(),environment=pmrem.fromScene(room,.04).texture;room.dispose();pmrem.dispose();
  const scene=new T.Scene();scene.add(new T.HemisphereLight('#f0f7ff','#647a82',1.8));const light=new T.DirectionalLight('#fff1dd',2.4);light.position.set(-3,4,6);scene.add(light);
@@ -22,7 +22,7 @@ export async function startCatalogueRender(){
   const isolated=isolatedCatalogueProduct(id,mode);let body:SkinSample|undefined,face:SketchFace|undefined,skull:BodyDecoration|undefined;const makeup:BodyDecoration[]=[];
   if(!isolated){
    body=new SkinSample(new T.Texture(),'sly',environment);body.face.visible=false;body.apply(surfaceDesign({...defaultDesign,seed:3271+CATALOGUE_IDS.indexOf(id)*193,base:recipe.base,accent:recipe.accent,pattern:recipe.pattern,gloss:.72,scale:1.55,density:.30},outfit.surface));model.add(body);
-   face=new SketchFace(environment);face.browStyle=recipe.brow;face.eyeMakeup.liner=id==='liner';face.paintedLids=id==='skull';face.updatePose(0,recipe.pose,0,false,recipe.base,true);if(mode==='look'||item?.category!=='surfaces')model.add(face);
+   face=new SketchFace(environment);face.browStyle=recipe.brow;face.eyeMakeup.liner=id==='liner';face.eyeMakeup.lashes=id==='lashes';face.paintedLids=id==='skull';face.updatePose(0,recipe.pose,0,false,recipe.base,true);if(mode==='look'||item?.category!=='surfaces')model.add(face);
    if(id==='blush'||id==='freckles'){const layer=new BodyDecoration();layer.setTattoo({id,color:id==='blush'?'#ff8cad':'#965840',u:.25,v:.55,scale:id==='blush'?.27:.32,excludeFace:false});model.add(layer);makeup.push(layer);}
    if(id==='skull'){skull=new BodyDecoration();skull.setTattoo({id:'skull',color:'#ffffff',u:.25,v:.5,scale:1,excludeFace:false});skull.setPartialSkull(true);await skull.ready;model.add(skull);}
   }

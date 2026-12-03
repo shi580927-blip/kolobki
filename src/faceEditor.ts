@@ -14,7 +14,7 @@ export async function startFaceEditor(){
  function select(label:string,options:[string,string][]){const l=document.createElement('label');l.textContent=label;const e=document.createElement('select');options.forEach(([value,text])=>{const o=document.createElement('option');o.value=value;o.textContent=text;e.appendChild(o);});l.appendChild(e);panel.appendChild(l);return e;}
  const expSelect=select('Выражение',[['happy','Довольный'],['sly','Хитрый'],['grumpy','Нахмуренный']]);
  const selection=select('Что меняем',[['brows','Обе брови'],['eyes','Оба глаза'],['study-mouth','Рот'],['all','Всё лицо'],['study-brow-0','Бровь слева на экране'],['study-brow-1','Бровь справа на экране'],['study-eye-0','Глаз слева на экране'],['study-eye-1','Глаз справа на экране']]);
- const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.toneMapping=T.ACESFilmicToneMapping;stage.appendChild(renderer.domElement);
+ const renderer=new T.WebGLRenderer({stencil:true,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.toneMapping=T.ACESFilmicToneMapping;stage.appendChild(renderer.domElement);
  renderer.domElement.style.touchAction='none';
  const scene=new T.Scene();scene.background=new T.Color('#c5cece');const hemi=new T.HemisphereLight(0xfff9ee,0x42666a,2);scene.add(hemi);const sun=new T.DirectionalLight(0xfff4e3,2);sun.position.set(-4,6,8);scene.add(sun);
  const camera=new T.OrthographicCamera(-6.4,6.4,3.6,-3.6,.1,30);camera.position.z=14;

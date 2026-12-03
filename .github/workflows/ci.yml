@@ -16,6 +16,7 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: node scripts/render-catalogue.cjs
+      - run: node scripts/face-paint-review.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: sharobesy-alpha-dist
@@ -33,6 +34,7 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: node scripts/render-catalogue.cjs
+      - run: node scripts/face-paint-review.cjs
       - run: node scripts/tattoo-review.cjs
       - uses: actions/upload-artifact@v4
         if: always()

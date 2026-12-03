@@ -13,7 +13,7 @@ export async function startArtReview() {
   const hud = document.querySelector<HTMLElement>("#hud")!;
   hud.innerHTML =
     '<div class="brand">ЛИЦА v03 <small>ПРОВЕРКА В 3D · 12 ВЫРАЖЕНИЙ · СВЕТ И ЦВЕТ</small></div><a href="./" style="position:absolute;right:25px;top:25px;pointer-events:auto;color:white">Вернуться к игре</a>';
-  const renderer = new T.WebGLRenderer({
+  const renderer = new T.WebGLRenderer({stencil:true,
     antialias: true,
     preserveDrawingBuffer: true,
   });
