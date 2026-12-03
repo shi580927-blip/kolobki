@@ -94,8 +94,10 @@ function eye(parent:T.Group, side:number) {
       const root=.80+index*.04,rootX=xAt(root),rootY=lidPoint(root);
       const tipX=side*(.87+index*.025),rise=.10-index*.01+(makeup.liner?.12:0);
       lash.draw((u,v)=>{
-        const width=(.042+.004*Math.sin(index*Math.PI/4))*Math.pow(1-u,1.05);
-        return makeupPoint(mix(rootX,tipX,u)+side*width*(v-.5),rootY+rise*(1-(1-u)**2)+.035*Math.sin(Math.PI*u),eyeRelief(root,.90)+.026+.014*u);
+        const width=(.042+.004*Math.sin(index*Math.PI/4))*Math.pow(1-u,1.05),offset=width*(v-.5);
+        const dx=Math.abs(tipX-rootX),dy=2*rise*(1-u)+.035*Math.PI*Math.cos(Math.PI*u),length=Math.hypot(dx,dy);
+        // A ribbon normal to its curve stays smooth through the curl, rather than folding into thin bars.
+        return makeupPoint(mix(rootX,tipX,u)-side*dy/length*offset,rootY+rise*(1-(1-u)**2)+.035*Math.sin(Math.PI*u)+dx/length*offset,eyeRelief(root,.90)+.026+.014*u);
       });
     });
     if(changed)eyeOutline.draw((u,v)=>{
